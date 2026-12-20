@@ -38,28 +38,34 @@ const skills = [
   { name: 'CSS', category: 'Language', icon: <SiCss3 className="text-[#1572B6]" size={22} /> },
   { name: 'React', category: 'Frontend', icon: <SiReact className="text-[#61DAFB]" size={22} /> },
   { name: 'Tailwind CSS', category: 'Frontend', icon: <SiTailwindcss className="text-[#06B6D4]" size={22} /> },
-  { name: 'Three.js', category: 'Frontend', icon: <SiThreedotjs className="text-[#000000]" size={22} /> },
-  { name: 'WebGL', category: 'Frontend', icon: <SiWebgl className="text-[#990000]" size={22} /> },
+  { name: 'Three.js', category: 'Frontend', icon: <SiThreedotjs className="text-black [[data-theme=dark]_&]:text-[#F1EFEC]" size={22} /> },
+  { name: 'WebGL', category: 'Frontend', icon: <SiWebgl className="text-[#990000] [[data-theme=dark]_&]:text-[#FF6467]" size={22} /> },
   { name: 'WebVR', category: 'Frontend', icon: <MdVrpano className="text-[#FF4154]" size={22} /> },
   { name: 'Node.js', category: 'Backend', icon: <SiNodedotjs className="text-[#339933]" size={22} /> },
-  { name: 'Express.js', category: 'Backend', icon: <SiExpress className="text-[#000000]" size={22} /> },
-  { name: 'Django', category: 'Backend', icon: <SiDjango className="text-[#092E20]" size={22} /> },
-  { name: 'Flask', category: 'Backend', icon: <SiFlask className="text-[#000000]" size={22} /> },
+  { name: 'Express.js', category: 'Backend', icon: <SiExpress className="text-black [[data-theme=dark]_&]:text-[#F1EFEC]" size={22} /> },
+  { name: 'Django', category: 'Backend', icon: <SiDjango className="text-[#092E20] [[data-theme=dark]_&]:text-[#83C9A0]" size={22} /> },
+  { name: 'Flask', category: 'Backend', icon: <SiFlask className="text-black [[data-theme=dark]_&]:text-[#F1EFEC]" size={22} /> },
   { name: 'FastAPI', category: 'Backend', icon: <SiFastapi className="text-[#009688]" size={22} /> },
   { name: 'MongoDB', category: 'Database', icon: <SiMongodb className="text-[#47A248]" size={22} /> },
-  { name: 'MySQL', category: 'Database', icon: <SiMysql className="text-[#4479A1]" size={22} /> },
-  { name: 'PostgreSQL', category: 'Database', icon: <SiPostgresql className="text-[#336791]" size={22} /> },
-  { name: 'Git & GitHub', category: 'Tool', icon: <SiGithub className="text-[#181717]" size={22} /> },
-  { name: 'Vercel', category: 'Tool', icon: <SiVercel className="text-[#000000]" size={22} /> },
+  { name: 'MySQL', category: 'Database', icon: <SiMysql className="text-[#4479A1] [[data-theme=dark]_&]:text-[#7CB9DD]" size={28} /> },
+  { name: 'PostgreSQL', category: 'Database', icon: <SiPostgresql className="text-[#336791] [[data-theme=dark]_&]:text-[#7CB9DD]" size={22} /> },
+  { name: 'Git & GitHub', category: 'Tool', icon: <SiGithub className="text-[#181717] [[data-theme=dark]_&]:text-[#F1EFEC]" size={22} /> },
+  { name: 'Vercel', category: 'Tool', icon: <SiVercel className="text-black [[data-theme=dark]_&]:text-[#F1EFEC]" size={22} /> },
   { name: 'Render', category: 'Tool', icon: <SiRender className="text-[#46E3B7]" size={22} /> },
   { name: 'Docker', category: 'Tool', icon: <SiDocker className="text-[#2496ED]" size={22} /> },
-  { name: 'Pandas', category: 'Library', icon: <SiPandas className="text-[#150458]" size={22} /> },
-  { name: 'NumPy', category: 'Library', icon: <SiNumpy className="text-[#013243]" size={22} /> },
-  { name: 'Matplotlib', category: 'Library', icon: <SiChartdotjs className="text-[#11557c]" size={22} /> },
+  { name: 'Pandas', category: 'Library', icon: <SiPandas className="text-[#150458] [[data-theme=dark]_&]:text-[#C4B5FD]" size={22} /> },
+  { name: 'NumPy', category: 'Library', icon: <SiNumpy className="text-[#013243] [[data-theme=dark]_&]:text-[#7CB9DD]" size={22} /> },
+  { name: 'Matplotlib', category: 'Library', icon: <SiChartdotjs className="text-[#11557c] [[data-theme=dark]_&]:text-[#7CB9DD]" size={22} /> },
 ];
 
-const categories = ['Language', 'Frontend', 'Backend', 'Database', 'Tool', 'Library'];
-const categoryLabels = { Tool: 'Tools & Platforms', Library: 'Libraries' };
+const categoryLabels = {
+  Language: 'Languages',
+  Frontend: 'Frontend',
+  Backend: 'Backend',
+  Database: 'Databases',
+  Tool: 'Tools & Platforms',
+  Library: 'Libraries',
+};
 
 const SkillsSection = ({ sectionRef }) => {
   const { darkMode, currentTheme } = useTheme();
@@ -69,10 +75,9 @@ const SkillsSection = ({ sectionRef }) => {
       id="skills"
       ref={sectionRef}
       className="py-14 sm:py-16 px-3 sm:px-6"
-      style={{ backgroundColor: currentTheme.sectionBg }}
       aria-label="Technical skills"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -95,82 +100,31 @@ const SkillsSection = ({ sectionRef }) => {
             </span>
           </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
-            {categories.map(category => {
-              const categorySkills = skills.filter(skill => skill.category === category);
-              if (categorySkills.length === 0) return null;
-
-              return (
-                <motion.div
-                  key={category}
-                  variants={fadeInUp}
-                  className="skill-category relative"
-                >
-                  <div
-                    className="p-6 rounded-2xl relative overflow-hidden h-full"
-                    style={{
-                      backgroundColor: currentTheme.cardBg,
-                      border: `1px solid ${currentTheme.cardBorder}`,
-                      boxShadow: `0 4px 20px rgba(0,0,0,0.05)`
-                    }}
+          {Object.entries(categoryLabels).map(([category, label]) => (
+            <motion.div
+              key={category}
+              variants={fadeInUp}
+              className={`flex flex-col gap-4 border-b py-5 md:flex-row md:items-baseline md:gap-6 ${darkMode ? 'border-white/10' : 'border-black/10'}`}
+            >
+              <h3 className="shrink-0 text-lg font-semibold md:w-52">{label}</h3>
+              <ul role="list" className="grid min-w-0 flex-1 grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+                {skills.filter(skill => skill.category === category).map(skill => (
+                  <li
+                    key={skill.name}
+                    className="group flex items-center gap-2 text-sm font-medium motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
                   >
-                    <div
-                      className="absolute top-0 right-0 w-24 h-24 rounded-full -translate-y-12 translate-x-12 opacity-5"
-                      style={{
-                        background: `radial-gradient(circle, ${currentTheme.primary}, ${currentTheme.accent})`
-                      }}
-                    ></div>
-
-                    <h3
-                      className="text-xl font-bold mb-6 sm:mb-8 pb-3 relative"
-                      style={{
-                        borderBottom: `2px solid ${currentTheme.primary}30`,
-                      }}
+                    <span
+                      aria-hidden="true"
+                      className={`flex size-7 shrink-0 items-center justify-center opacity-70 grayscale brightness-0 group-hover:opacity-100 group-hover:filter-none motion-safe:transition-[filter,opacity] motion-safe:duration-200 ${darkMode ? 'invert' : ''}`}
                     >
-                      {categoryLabels[category] ?? `${category}s`}
-                      <span
-                        className="absolute bottom-0 left-0 h-0.5 w-16"
-                        style={{ backgroundColor: currentTheme.primary }}
-                      ></span>
-                    </h3>
-
-                    <div className="flex flex-wrap gap-3">
-                      {categorySkills.map(skill => (
-                        <motion.div
-                          key={skill.name}
-                          whileHover={{
-                            scale: 1.05,
-                            backgroundColor: currentTheme.primary,
-                            color: currentTheme.primaryText
-                          }}
-                          className="flex items-center gap-2 transition-all duration-200"
-                          style={{
-                            backgroundColor: darkMode ? currentTheme.background : currentTheme.cardBg,
-                            borderRadius: "12px",
-                            padding: "8px 12px",
-                            color: currentTheme.foreground,
-                            border: `1px solid ${currentTheme.cardBorder}`
-                          }}
-                        >
-                          <div className="flex-shrink-0 group-hover:text-current">
-                            {skill.icon}
-                          </div>
-                          <span className="skill-name text-sm font-medium">{skill.name}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <motion.p
-            variants={fadeInUp}
-            className="text-center opacity-70 italic mt-4 text-sm sm:text-base"
-          >
-            *Constantly expanding my skillset through new projects and learning.
-          </motion.p>
+                      {skill.icon}
+                    </span>
+                    <span>{skill.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>
