@@ -4,14 +4,35 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from './ThemeContext';
 import { introSignature } from './introSignature';
 
+const introSessionKey = 'portfolio-intro-seen';
+let introStarted = false;
+
 const IntroAnimation = () => {
   const { darkMode } = useTheme();
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = setTimeout(() => setShowIntro(false), prefersReducedMotion ? 0 : 3250);
-    return () => clearTimeout(timer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let timer;
+    const frame = requestAnimationFrame(() => {
+      if (introStarted) return;
+
+      try {
+        if (sessionStorage.getItem(introSessionKey)) return;
+        sessionStorage.setItem(introSessionKey, '1');
+      } catch {
+        // The in-memory flag also covers navigation when storage is blocked.
+      }
+      introStarted = true;
+      setShowIntro(true);
+      timer = setTimeout(() => setShowIntro(false), 3250);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
   }, []);
 
   // Skip on click, Enter, Space, or Escape
