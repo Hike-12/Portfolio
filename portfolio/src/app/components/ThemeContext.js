@@ -1,10 +1,11 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 
 const theme = {
   light: {
     background: '#F1EFEC',
+    sectionBg: 'rgba(254, 249, 242, 0.5)',
     foreground: '#123458',
     primary: '#123458',
     secondary: '#D4C9BE',
@@ -17,10 +18,11 @@ const theme = {
   },
   dark: {
     background: '#030303',
+    sectionBg: 'transparent',
     foreground: '#F1EFEC',
-    primary: '#D4C9BE',
+    primary: '#D8CFC4',
     secondary: '#123458',
-    accent: '#D4C9BE',
+    accent: '#D8CFC4',
     cardBg: '#0A0A0A',
     cardBorder: '#1A1A1A',
     primaryText: '#030303',
@@ -30,6 +32,7 @@ const theme = {
 };
 
 const ThemeContext = createContext();
+const subscribeToHydration = () => () => {};
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
@@ -41,15 +44,11 @@ export const useTheme = () => {
 
 export const ThemeProvider = ({ children }) => {
   const [darkMode, setDarkMode] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
 
   useEffect(() => {
-    setIsMounted(true);
-    // Add data-style attribute for view transitions
-    if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-style', 'horizontal');
-      document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
-    }
+    document.documentElement.setAttribute('data-style', 'horizontal');
+    document.documentElement.setAttribute('data-theme', 'dark');
   }, []);
 
   const currentTheme = darkMode ? theme.dark : theme.light;

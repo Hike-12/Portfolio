@@ -97,7 +97,7 @@ h1, h2, h3, h4, h5, h6 {
 
 [data-theme="dark"] :focus-visible,
 :root:not([data-theme="light"]) :focus-visible {
-  outline-color: #D4C9BE;
+  outline-color: #D8CFC4;
 }
 
 /* ===== FORM INPUT FOCUS (theme-aware ring) ===== */

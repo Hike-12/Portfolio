@@ -33,14 +33,12 @@ const PortfolioContent = () => {
   const [showPdfModal, setShowPdfModal] = useState(false);
 
   // Section refs for scroll tracking
-  const sectionRefs = {
-    home: useRef(null),
-    about: useRef(null),
-    skills: useRef(null),
-    projects: useRef(null),
-    experience: useRef(null),
-    contact: useRef(null)
-  };
+  const homeRef = useRef(null);
+  const aboutRef = useRef(null);
+  const skillsRef = useRef(null);
+  const projectsRef = useRef(null);
+  const experienceRef = useRef(null);
+  const contactRef = useRef(null);
 
   const handleImageClick = (imageSrc) => {
     setModalImage(imageSrc);
@@ -98,25 +96,25 @@ const PortfolioContent = () => {
 
         <main id="main-content" className="relative z-10" tabIndex={-1} aria-label="Portfolio content">
           <HeroSection
-            sectionRef={sectionRefs.home}
+            sectionRef={homeRef}
             onImageClick={handleImageClick}
           />
 
-          <AboutSection sectionRef={sectionRefs.about} />
+          <AboutSection sectionRef={aboutRef} />
 
-          <SkillsSection sectionRef={sectionRefs.skills} />
+          <SkillsSection sectionRef={skillsRef} />
 
           <ProjectsSection
-            sectionRef={sectionRefs.projects}
+            sectionRef={projectsRef}
             onImageClick={handleImageClick}
           />
 
           <ExperienceSection
-            sectionRef={sectionRefs.experience}
+            sectionRef={experienceRef}
             onImageClick={handleImageClick}
           />
 
-          <ContactSection sectionRef={sectionRefs.contact} />
+          <ContactSection sectionRef={contactRef} />
 
           <Footer />
         </main>

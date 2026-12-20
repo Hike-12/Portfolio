@@ -2,29 +2,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from './ThemeContext';
-import {
-  SIGNATURE_PATHS,
-  SIGNATURE_LENGTHS,
-  SIGNATURE_TRANSFORM,
-  SIGNATURE_SCALE,
-} from './signatureData';
+import { introSignature } from './introSignature';
 
 const IntroAnimation = () => {
   const { darkMode } = useTheme();
   const [showIntro, setShowIntro] = useState(true);
 
-  // Respect prefers-reduced-motion
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        setShowIntro(false);
-        return;
-      }
-    }
-
-    // Fallback auto-hide timer in case animationend doesn't fire
-    const timer = setTimeout(() => setShowIntro(false), 4500);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = setTimeout(() => setShowIntro(false), prefersReducedMotion ? 0 : 3250);
     return () => clearTimeout(timer);
   }, []);
 
@@ -54,54 +40,50 @@ const IntroAnimation = () => {
           style={{ background: darkMode ? "#030303" : "#F1EFEC" }}
           onClick={() => setShowIntro(false)}
           role="status"
-          aria-label="Loading portfolio — click or press any key to skip"
+          aria-label="Loading portfolio. Click or press Enter to skip."
         >
           <style>{`
-            @keyframes draw-signature {
+            @keyframes write-intro-signature {
               to { stroke-dashoffset: 0; }
             }
           `}</style>
           <svg
             width="70vw"
-            viewBox="-1.04 12.4 91.2 48"
+            viewBox={introSignature.viewBox}
             fill="none"
             aria-hidden="true"
-            className="max-w-[420px]"
-            style={{
-              display: "block",
-              background: "none",
-              height: "auto",
-              opacity: 1,
-            }}
+            className="h-auto max-w-[440px]"
             preserveAspectRatio="xMidYMid meet"
           >
-            <g transform={SIGNATURE_TRANSFORM}>
-              {SIGNATURE_PATHS.map((d, i) => (
-                <path
-                  key={i}
-                  d={d}
-                  stroke={darkMode ? "#D4C9BE" : "#123458"}
-                  strokeWidth={0.8 / SIGNATURE_SCALE}
-                  fill="none"
-                  onAnimationEnd={
-                    i === SIGNATURE_PATHS.length - 1
-                      ? () => setTimeout(() => setShowIntro(false), 600)
-                      : undefined
-                  }
-                  style={{
-                    strokeDasharray: SIGNATURE_LENGTHS[i],
-                    strokeDashoffset: SIGNATURE_LENGTHS[i],
-                    animation: `draw-signature 1.8s cubic-bezier(0.4, 0, 0.2, 1) ${(0.15 + i * (1.2 / SIGNATURE_PATHS.length)).toFixed(3)}s forwards`,
-                    strokeLinecap: "round",
-                    strokeLinejoin: "round",
-                  }}
-                />
+            <defs>
+              {introSignature.letters.map(({ x, outline }) => (
+                <clipPath key={x} id={`intro-letter-${x}`}>
+                  <path d={outline} />
+                </clipPath>
+              ))}
+            </defs>
+            <g stroke={darkMode ? "#D8CFC4" : "#123458"} strokeWidth="156" strokeLinecap="round" strokeLinejoin="round">
+              {introSignature.letters.map(({ x, strokes }, letterIndex) => (
+                <g key={x} transform={`translate(${x} 0) scale(1 -1)`} clipPath={`url(#intro-letter-${x})`}>
+                  {strokes.map((stroke, strokeIndex) => (
+                    <path
+                      key={stroke}
+                      d={stroke}
+                      pathLength="1"
+                      strokeDasharray="1 1"
+                      strokeDashoffset="1"
+                      style={{
+                        animation: `write-intro-signature 340ms ease-in-out ${120 + letterIndex * 310 + strokeIndex * 65}ms forwards`,
+                      }}
+                    />
+                  ))}
+                </g>
               ))}
             </g>
           </svg>
           <div
-            className="mt-10 text-center text-sm sm:text-base font-light tracking-wide"
-            style={{ color: darkMode ? '#F1EFEC' : '#123458' }}
+            className="mt-10 px-4 text-center text-xs tracking-widest sm:text-sm"
+            style={{ color: darkMode ? 'rgba(255, 255, 255, 0.47)' : 'rgba(18, 52, 88, 0.75)' }}
           >
             Click anywhere or press <span className="font-medium">Enter</span> to skip
           </div>

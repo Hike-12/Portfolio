@@ -86,16 +86,14 @@ const achievements = [
 ];
 
 const ExperienceSection = ({ sectionRef, onImageClick }) => {
-  const { darkMode, currentTheme } = useTheme();
+  const { currentTheme } = useTheme();
 
   return (
     <section
       id="experience"
       ref={sectionRef}
-      className="py-14 sm:py-20 px-3 sm:px-6"
-      style={{
-        backgroundColor: darkMode ? 'rgba(36, 36, 71, 0.3)' : 'rgba(254, 249, 242, 0.5)'
-      }}
+      className="py-14 sm:py-16 px-3 sm:px-6"
+      style={{ backgroundColor: currentTheme.sectionBg }}
       aria-label="Professional experience and achievements"
     >
       <div className="max-w-6xl mx-auto">

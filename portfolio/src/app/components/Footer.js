@@ -30,7 +30,7 @@ const Footer = () => {
       className="py-8 sm:py-10 px-3 sm:px-6 border-t"
       style={{
         borderColor: currentTheme.cardBorder,
-        backgroundColor: darkMode ? 'rgba(36, 36, 71, 0.5)' : 'rgba(254, 249, 242, 0.8)'
+        backgroundColor: darkMode ? `${currentTheme.background}80` : 'rgba(254, 249, 242, 0.8)'
       }}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
@@ -53,7 +53,7 @@ const Footer = () => {
                     key={i}
                     ref={el => (signatureRefs.current[i] = el)}
                     d={d}
-                    stroke={darkMode ? "#D4C9BE" : "#123458"}
+                    stroke={currentTheme.primary}
                     strokeWidth={0.9 / SIGNATURE_SCALE}
                     fill="none"
                     style={{
@@ -142,10 +142,10 @@ const Footer = () => {
           className="relative inline-block px-4"
         >
           <p 
-            className="text-xs sm:text-sm tracking-[0.2em] uppercase font-medium italic mb-2"
+            className="text-xs sm:text-sm tracking-[0.2em] font-medium italic mb-2"
             style={{ color: currentTheme.primary, opacity: 0.5 }}
           >
-            "Do it Scared, Do it tired, Do it broke, Do it unsure, But Do it Anyways."
+            &ldquo;Do it scared, do it tired, do it broke, do it unsure, but do it anyways.&rdquo;
           </p>
           <div 
             className="h-px w-12 mx-auto"

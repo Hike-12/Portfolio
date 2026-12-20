@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Telescope, X, Lock, Unlock } from 'lucide-react';
 import { useEasterEggs } from './EasterEggContext';
@@ -25,7 +26,7 @@ const EasterEggWidget = () => {
     setRevealedHints(prev => ({ ...prev, [id]: true }));
   };
 
-  return (
+  return createPortal(
     <>
       <div className="fixed bottom-4 right-4 z-50">
         <motion.button
@@ -55,7 +56,7 @@ const EasterEggWidget = () => {
 
       <AnimatePresence>
         {isOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -69,7 +70,7 @@ const EasterEggWidget = () => {
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md p-6 rounded-2xl border shadow-2xl overflow-hidden"
+              className="relative z-10 w-full max-w-md max-h-full p-6 rounded-2xl border shadow-2xl overflow-y-auto overscroll-contain"
               style={{
                 backgroundColor: currentTheme.cardBg,
                 borderColor: currentTheme.cardBorder,
@@ -102,6 +103,7 @@ const EasterEggWidget = () => {
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
+                  aria-label="Close secrets"
                   className="p-2 rounded-full hover:opacity-70 transition-opacity"
                   style={{ backgroundColor: `${currentTheme.foreground}10` }}
                 >
@@ -138,10 +140,10 @@ const EasterEggWidget = () => {
                       <div className="text-sm pl-7">
                         {isUnlocked ? (
                           <div className="flex flex-col gap-1">
-                            <span className="opacity-90 italic text-xs" style={{ color: currentTheme.primary }}>"{secret.lockedHint}"</span>
+                            <span className="opacity-90 italic text-xs" style={{ color: currentTheme.primary }}>&quot;{secret.lockedHint}&quot;</span>
                           </div>
                         ) : isRevealed ? (
-                          <span className="italic opacity-90" style={{ color: currentTheme.primary }}>"{secret.lockedHint}"</span>
+                          <span className="italic opacity-90" style={{ color: currentTheme.primary }}>&quot;{secret.lockedHint}&quot;</span>
                         ) : (
                           <span className="opacity-50 text-xs flex items-center gap-1">Click to reveal hint</span>
                         )}
@@ -154,7 +156,8 @@ const EasterEggWidget = () => {
           </div>
         )}
       </AnimatePresence>
-    </>
+    </>,
+    document.body
   );
 };
 

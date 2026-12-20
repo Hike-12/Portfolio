@@ -59,6 +59,7 @@ const skills = [
 ];
 
 const categories = ['Language', 'Frontend', 'Backend', 'Database', 'Tool', 'Library'];
+const categoryLabels = { Tool: 'Tools & Platforms', Library: 'Libraries' };
 
 const SkillsSection = ({ sectionRef }) => {
   const { darkMode, currentTheme } = useTheme();
@@ -67,10 +68,8 @@ const SkillsSection = ({ sectionRef }) => {
     <section
       id="skills"
       ref={sectionRef}
-      className="py-14 sm:py-20 px-3 sm:px-6"
-      style={{
-        backgroundColor: darkMode ? 'rgba(36, 36, 71, 0.3)' : 'rgba(254, 249, 242, 0.5)'
-      }}
+      className="py-14 sm:py-16 px-3 sm:px-6"
+      style={{ backgroundColor: currentTheme.sectionBg }}
       aria-label="Technical skills"
     >
       <div className="max-w-6xl mx-auto">
@@ -128,7 +127,7 @@ const SkillsSection = ({ sectionRef }) => {
                         borderBottom: `2px solid ${currentTheme.primary}30`,
                       }}
                     >
-                      {category === 'Tool' ? 'Tools & Platforms' : `${category}s`}
+                      {categoryLabels[category] ?? `${category}s`}
                       <span
                         className="absolute bottom-0 left-0 h-0.5 w-16"
                         style={{ backgroundColor: currentTheme.primary }}
@@ -146,7 +145,7 @@ const SkillsSection = ({ sectionRef }) => {
                           }}
                           className="flex items-center gap-2 transition-all duration-200"
                           style={{
-                            backgroundColor: currentTheme.background === '#030303' ? '#151515' : '#FFFFFF',
+                            backgroundColor: darkMode ? currentTheme.background : currentTheme.cardBg,
                             borderRadius: "12px",
                             padding: "8px 12px",
                             color: currentTheme.foreground,

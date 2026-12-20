@@ -96,7 +96,7 @@ const AboutSection = ({ sectionRef }) => {
     <section
       id="about"
       ref={sectionRef}
-      className="py-14 sm:py-20 px-3 sm:px-6"
+      className="py-14 sm:py-16 px-3 sm:px-6"
       aria-label="About me"
     >
       <div className="max-w-6xl mx-auto">

@@ -28,7 +28,7 @@ const projects = [
   {
     title: 'Restaurant Booking System',
     description: 'A comprehensive booking system with VR restaurant preview, QR code check-ins, and chatbot integration. Built to modernize the dining experience from reservation to table.',
-    tech: ['React', 'Django', 'SqlLite', 'WebVR', 'QR Codes'],
+    tech: ['React', 'Django', 'SQLite', 'WebVR', 'QR Codes'],
     features: ['VR Preview', 'Chatbot', 'Real-time Booking', 'Event Management'],
     link: "https://coffee-cup-gamma.vercel.app/",
     github: 'https://github.com/Hike-12/Restaurant-Booking',
@@ -56,7 +56,7 @@ const projects = [
     title: 'Workspaces',
     description: 'A workspace management dashboard with collaborative features using WebSockets and WebRTC.',
     tech: ['Express', 'React', 'Node.js'],
-    features: ['Webrtc', 'Websockets', 'Multi-layout'],
+    features: ['WebRTC', 'WebSockets', 'Multi-layout'],
     github: 'https://github.com/Hike-12/Workspaces',
     link: 'https://focalpoint-gamma.vercel.app/',
     image: '/Work.png'
@@ -211,7 +211,7 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
     <section
       id="projects"
       ref={sectionRef}
-      className="pt-32 pb-24 px-4 sm:px-6 md:px-8"
+      className="py-14 sm:py-16 px-4 sm:px-6 md:px-8"
       aria-label="Projects"
     >
       <div className="max-w-7xl mx-auto">

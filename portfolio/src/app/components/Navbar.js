@@ -157,8 +157,10 @@ const Navbar = ({ onShowPdfModal }) => {
         variants={navVariants}
         initial="hidden"
         animate="visible"
-        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
-        style={{
+        className={`fixed top-0 left-0 right-0 z-50${darkMode ? '' : ' backdrop-blur-md'}`}
+        style={darkMode ? {
+          background: `linear-gradient(${currentTheme.background} 55%, transparent)`
+        } : {
           backgroundColor: `${currentTheme.background}80`,
           borderBottom: `1px solid ${currentTheme.cardBorder}`
         }}
