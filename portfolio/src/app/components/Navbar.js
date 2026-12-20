@@ -27,6 +27,7 @@ const Navbar = ({ onShowPdfModal }) => {
   const { unlockEgg } = useEasterEggs();
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
   
   const clickCountRef = useRef(0);
   const clickTimerRef = useRef(null);
@@ -51,66 +52,35 @@ const Navbar = ({ onShowPdfModal }) => {
     }, 250); 
   };
 
-  const sectionRefs = useRef({
-    home: null,
-    about: null,
-    skills: null,
-    projects: null,
-    experience: null,
-    contact: null
-  });
-
-  // Scroll observer for navigation
   useEffect(() => {
     if (!isMounted) return;
 
-    const visibleSections = {};
+    const sections = navItems.map(id => document.getElementById(id)).filter(Boolean).reverse();
+    const experienceHeading = document.querySelector('#experience h2');
+    let frame = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visibleSections[entry.target.id] = entry.intersectionRatio;
+    const updateActiveSection = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        const readingLine = (headerRef.current?.offsetHeight ?? 80) + 16;
+        const section = sections.find(item =>
+          item.getBoundingClientRect().top <= readingLine ||
+          (item.id === 'experience' && experienceHeading &&
+            experienceHeading.getBoundingClientRect().top <= window.innerHeight / 3)
+        );
+        setActiveSection(section?.id ?? 'home');
+      });
+    };
 
-          if (entry.target.id === 'projects' && entry.isIntersecting && entry.intersectionRatio > 0.05) {
-            setActiveSection('projects');
-            return;
-          }
-        });
-
-        let maxRatio = 0;
-        let maxSection = null;
-
-        Object.entries(visibleSections).forEach(([section, ratio]) => {
-          if (ratio > maxRatio) {
-            maxRatio = ratio;
-            maxSection = section;
-          }
-        });
-
-        if (maxSection && maxRatio > 0.05) {
-          setActiveSection(maxSection);
-        }
-      },
-      {
-        threshold: [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
-        rootMargin: '-80px 0px -40px 0px'
-      }
-    );
-
-    navItems.forEach(item => {
-      const element = document.getElementById(item);
-      if (element) {
-        observer.observe(element);
-      }
-    });
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
 
     return () => {
-      navItems.forEach(item => {
-        const element = document.getElementById(item);
-        if (element) {
-          observer.unobserve(element);
-        }
-      });
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+      if (frame !== null) cancelAnimationFrame(frame);
     };
   }, [isMounted]);
 
@@ -119,8 +89,6 @@ const Navbar = ({ onShowPdfModal }) => {
     if (element) {
       setMenuOpen(false);
 
-      const header = document.querySelector('header');
-      const headerHeight = header ? header.offsetHeight : 80;
       const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
       const offsetPosition = elementPosition - 20;
 
@@ -155,6 +123,7 @@ const Navbar = ({ onShowPdfModal }) => {
   return (
     <>
       <motion.header
+        ref={headerRef}
         variants={navVariants}
         initial="hidden"
         animate="visible"

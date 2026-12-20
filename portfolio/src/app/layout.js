@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono, Plus_Jakarta_Sans, Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
+import { ThemeProvider } from "./components/ThemeContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -178,7 +179,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
 
 
@@ -201,7 +202,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
       </body>
     </html>

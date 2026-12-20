@@ -5,7 +5,6 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import dynamic from 'next/dynamic';
 import {
-  ThemeProvider,
   useTheme,
   IntroAnimation,
   ThreeBackground,
@@ -154,7 +153,7 @@ const PortfolioContent = () => {
 
 const Index = () => {
   return (
-    <ThemeProvider>
+    <>
       {/* 
         SSR-visible content for search engine crawlers.
         This noscript/hidden content ensures crawlers see meaningful text
@@ -244,7 +243,7 @@ const Index = () => {
       <EasterEggProvider>
         <PortfolioContent />
       </EasterEggProvider>
-    </ThemeProvider>
+    </>
   );
 };
 
