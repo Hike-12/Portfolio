@@ -69,7 +69,7 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
           className="space-y-8 sm:space-y-12"
         >
           {/* Responsive Layout Container */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-center md:gap-6 lg:gap-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-center md:gap-14">
             {/* Text Content */}
             <div className="min-w-0 text-center md:text-left">
               <motion.h1
