@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ImageOff } from 'lucide-react';
 import Image from 'next/image';
@@ -94,6 +94,12 @@ const projects = {
 const allProjects = Object.values(projects);
 const selectedProjects = [projects.scribe, projects.restaurant, projects.solarSystem];
 
+let returnToSelectedWorks = false;
+
+export function requestSelectedWorksScroll() {
+  returnToSelectedWorks = true;
+}
+
 const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
   const [imgError, setImgError] = useState(false);
   const hairline = darkMode === undefined ? 'border-current/10' : darkMode ? 'border-white/10' : 'border-black/10';
@@ -187,6 +193,18 @@ export const ProjectGrid = ({ items = allProjects, darkMode, onImageClick }) => 
 
 const ProjectsSection = ({ sectionRef, onImageClick }) => {
   const { darkMode, currentTheme } = useTheme();
+
+  useLayoutEffect(() => {
+    const legacyProjectLink = window.location.hash === '#projects';
+    if (!returnToSelectedWorks && !legacyProjectLink) return;
+
+    returnToSelectedWorks = false;
+    sectionRef.current?.scrollIntoView({ behavior: 'instant' });
+    if (legacyProjectLink) {
+      const { pathname, search } = window.location;
+      window.history.replaceState(window.history.state, '', pathname + search);
+    }
+  }, [sectionRef]);
 
   return (
     <section

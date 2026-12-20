@@ -1,81 +1,67 @@
 "use client";
-import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, Instagram, Github, Linkedin } from 'lucide-react';
 import { useTheme } from './ThemeContext';
-import {
-  SIGNATURE_PATHS,
-  SIGNATURE_LENGTHS,
-  SIGNATURE_TRANSFORM,
-  SIGNATURE_SCALE,
-} from './signatureData';
+import { introSignature } from './introSignature';
 
 const Footer = () => {
   const { darkMode, currentTheme } = useTheme();
-  const [signatureKey, setSignatureKey] = useState(0);
-  const [signatureLengths, setSignatureLengths] = useState(SIGNATURE_LENGTHS);
-  const signatureRefs = useRef([]);
+  const [writeSignature, setWriteSignature] = useState(false);
+  const [signatureCycle, setSignatureCycle] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
-  // Loop drawing animation periodically
   useEffect(() => {
-    const totalDuration = 3 + (SIGNATURE_PATHS.length - 1) * (3 / SIGNATURE_PATHS.length);
-    const timeout = setTimeout(() => {
-      setSignatureKey(k => k + 1);
-    }, totalDuration * 1000 + 500);
-    return () => clearTimeout(timeout);
-  }, [signatureKey]);
+    if (!writeSignature || prefersReducedMotion) return;
+
+    const timer = setInterval(() => setSignatureCycle(cycle => cycle + 1), 3200);
+    return () => clearInterval(timer);
+  }, [writeSignature, prefersReducedMotion]);
 
   return (
     <footer
-      className="py-8 sm:py-10 px-3 sm:px-6 border-t"
-      style={{
-        borderColor: currentTheme.cardBorder,
-        backgroundColor: darkMode ? `${currentTheme.background}80` : 'rgba(254, 249, 242, 0.8)'
-      }}
+      className={`py-8 sm:py-10 px-3 sm:px-6 border-t ${darkMode ? 'border-white/10' : 'border-black/10'}`}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3 mb-2 md:mb-0">
-          {/* Signature */}
-          <div className="pt-2 flex flex-col items-center w-full">
-            <svg
-              key={signatureKey}
-              width="100%"
-              viewBox="-1.04 12.4 91.2 43.76"
-              fill="none"
-              aria-hidden="true"
-              className="max-w-28 sm:max-w-36 md:max-w-40"
-              style={{ display: "block", background: "none", height: "auto" }}
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <g transform={SIGNATURE_TRANSFORM}>
-                {SIGNATURE_PATHS.map((d, i) => (
-                  <path
-                    key={i}
-                    ref={el => (signatureRefs.current[i] = el)}
-                    d={d}
-                    stroke={currentTheme.primary}
-                    strokeWidth={0.9 / SIGNATURE_SCALE}
-                    fill="none"
-                    style={{
-                      strokeDasharray: signatureLengths[i] || SIGNATURE_LENGTHS[i],
-                      strokeDashoffset: signatureLengths[i] || SIGNATURE_LENGTHS[i],
-                      animation: `draw-signature 3s cubic-bezier(0.77,0,0.18,1) ${i * (3 / SIGNATURE_PATHS.length)}s forwards`,
-                      strokeLinecap: "round",
-                      strokeLinejoin: "round",
-                    }}
-                  />
-                ))}
-              </g>
-            </svg>
-            <style>{`
-              @keyframes draw-signature {
-                to { stroke-dashoffset: 0; }
-              }
-            `}</style>
-          </div>
-          <span className="hidden sm:inline-block text-xs opacity-60">|</span>
-          <span className="text-xs sm:text-sm opacity-70">
-            © {new Date().getFullYear()} All rights reserved.
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-3 md:mb-0">
+          <motion.svg
+            role="img"
+            aria-label="Aliqyaan"
+            viewBox={introSignature.viewBox}
+            className="h-auto w-28 shrink-0 sm:w-36"
+            fill="none"
+            onViewportEnter={() => setWriteSignature(true)}
+            onViewportLeave={() => setWriteSignature(false)}
+          >
+            <style>{`@keyframes write-footer-signature { to { stroke-dashoffset: 0; } }`}</style>
+            <defs>
+              {introSignature.letters.map(({ x, outline }) => (
+                <clipPath key={x} id={`footer-letter-${x}`}>
+                  <path d={outline} />
+                </clipPath>
+              ))}
+            </defs>
+            <g key={signatureCycle} stroke={currentTheme.primary} strokeWidth="156" strokeLinecap="round" strokeLinejoin="round">
+              {introSignature.letters.map(({ x, strokes }, index) => (
+                <g key={x} transform={`translate(${x} 0) scale(1 -1)`} clipPath={`url(#footer-letter-${x})`}>
+                  {strokes.map((stroke, strokeIndex) => (
+                    <path
+                      key={stroke}
+                      d={stroke}
+                      pathLength="1"
+                      strokeDasharray="1 1"
+                      strokeDashoffset="1"
+                      className={`motion-reduce:[stroke-dashoffset:0] ${writeSignature ? 'motion-safe:animate-[write-footer-signature_340ms_ease-in-out_forwards]' : ''}`}
+                      style={{ animationDelay: `${index * 170 + strokeIndex * 55}ms` }}
+                    />
+                  ))}
+                </g>
+              ))}
+            </g>
+          </motion.svg>
+          <span aria-hidden="true" className="hidden sm:inline-block text-xs opacity-60">|</span>
+          <span className="whitespace-nowrap text-xs sm:text-sm opacity-70">
+            &copy; {new Date().getFullYear()} All rights reserved.
           </span>
         </div>
         <div className="flex gap-3">

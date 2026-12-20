@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
-import { ProjectGrid } from '../components/ProjectsSection';
+import { ProjectGrid, requestSelectedWorksScroll } from '../components/ProjectsSection';
 import ImageModal from '../components/ImageModal';
 import { useTheme } from '../components/ThemeContext';
 
@@ -14,7 +14,12 @@ export default function ProjectsPage() {
   return (
     <main id="main-content" className="mx-auto min-h-screen max-w-7xl px-4 py-14 sm:px-6 sm:py-16 md:px-8">
       <header className="flex items-center justify-between gap-4">
-        <Link href="/#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100">
+        <Link
+          href="/"
+          scroll={false}
+          onNavigate={requestSelectedWorksScroll}
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+        >
           <ArrowLeft size={16} aria-hidden="true" /> Back to portfolio
         </Link>
         <button
