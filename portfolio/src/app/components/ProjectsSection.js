@@ -1,8 +1,9 @@
 "use client";
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiGlobe, FiArrowRight } from 'react-icons/fi';
+import { ArrowRight, ArrowUpRight, ImageOff } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useTheme } from './ThemeContext';
 
 const fadeInUp = {
@@ -24,63 +25,61 @@ const staggerContainer = {
   }
 };
 
-const projects = [
-  {
+const projects = {
+  restaurant: {
     title: 'Restaurant Booking System',
-    description: 'A comprehensive booking system with VR restaurant preview, QR code check-ins, and chatbot integration. Built to modernize the dining experience from reservation to table.',
+    description: 'Restaurant reservations with VR previews, QR code check-ins, and a chatbot.',
     tech: ['React', 'Django', 'SQLite', 'WebVR', 'QR Codes'],
-    features: ['VR Preview', 'Chatbot', 'Real-time Booking', 'Event Management'],
     link: "https://coffee-cup-gamma.vercel.app/",
     github: 'https://github.com/Hike-12/Restaurant-Booking',
     image: '/Restaurant.png',
+    preserveThumbnailEdges: true,
   },
-  {
+  scribe: {
     title: "Notes App (Scribe)",
     description: "Real-time collaborative note-taking with rich text editing, live cursors, sharing, and PDF export.",
     tech: ["React", "Django", "Yjs", "WebSocket"],
-    features: ["Collaboration", "Auto-sync", "PDF Export"],
     github: "https://github.com/Hike-12/Notes-App",
     link: "https://scribe-ruddy.vercel.app/",
-    image: "/Scribe.png"
+    image: "/Scribe.png",
+    thumbnailPosition: 'object-left-top origin-top-left'
   },
-  {
+  solarSystem: {
     title: 'Solar System 3D',
     description: 'Interactive 3D solar system with realistic textures and orbital mechanics. A beautiful educational tool.',
     tech: ['Three.js', 'WebGL', 'JavaScript'],
     link: 'https://solar-system-mu-amber.vercel.app/',
-    github: 'https://github.com/Hike-12/solar-system',
-    features: ['3D Visualization', 'Interactive'],
-    image: '/SolarSystem.png'
+    github: 'https://github.com/Hike-12/SolarSystem',
+    image: '/SolarSystem.png',
+    thumbnailPosition: 'object-right-top origin-top-right'
   },
-  {
+  workspaces: {
     title: 'Workspaces',
     description: 'A workspace management dashboard with collaborative features using WebSockets and WebRTC.',
     tech: ['Express', 'React', 'Node.js'],
-    features: ['WebRTC', 'WebSockets', 'Multi-layout'],
     github: 'https://github.com/Hike-12/Workspaces',
     link: 'https://focalpoint-gamma.vercel.app/',
     image: '/Work.png'
   },
-  {
+  particles: {
     title: 'Particles to Dust',
     description: 'A visually striking landing page made with Three.js and React Three Fiber, featuring a dynamic particles effect.',
     tech: ['React', 'Three.js', 'R3F'],
-    features: ['3D Particles', 'Responsive Design'],
     link: 'https://particles-to-dust.vercel.app/',
     github: 'https://github.com/Hike-12/particles',
     image: '/Dust.png',
+    thumbnailPosition: 'object-right-top origin-top-right',
   },
-  {
+  budgetly: {
     title: 'Budgetly',
-    description: 'A comprehensive personal finance application to seamlessly track expenses, manage budgets, and visualize your financial growth across web and mobile platforms.',
+    description: 'Track spending, plan budgets, and see where your money goes across web and mobile.',
     tech: ['Next.js', 'React Native', 'MongoDB', 'Node.js'],
-    features: ['Expense Tracking', 'Analytics', 'Budget Management'],
     github: 'https://github.com/Hike-12/budget',
     link: 'https://budget-tracker-hike.vercel.app/',
     image: '/Budgetly.png',
   },
   /* 
-  {
+  habitz: {
     title: 'Habitz – Habit Tracker',
     description: 'A gamified, AI-powered habit tracker with social accountability, challenges, and real-time visualizations. Keep your streaks alive.',
     tech: ['React', 'Node.js', 'MongoDB', 'Groq AI'],
@@ -90,122 +89,104 @@ const projects = [
     image: '/HabitTracker.png'
   }, 
   */
-];
+};
 
-const ProjectCard = ({ project, index, isWide, spanClasses, onImageClick, currentTheme }) => {
-  const [isHovered, setIsHovered] = useState(false);
+const allProjects = Object.values(projects);
+const selectedProjects = [projects.scribe, projects.restaurant, projects.solarSystem];
+
+const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
   const [imgError, setImgError] = useState(false);
+  const hairline = darkMode === undefined ? 'border-current/10' : darkMode ? 'border-white/10' : 'border-black/10';
 
   return (
-    <motion.div
+    <motion.article
       variants={fadeInUp}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -6, scale: 0.99 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className={`group relative overflow-hidden rounded-md flex flex-col ${isWide ? 'lg:flex-row' : ''} ${spanClasses}`}
-      style={{
-        backgroundColor: currentTheme.cardBg,
-        border: `1px solid ${currentTheme.primary}40`,
-        boxShadow: isHovered 
-          ? `0 20px 40px -10px ${currentTheme.primary}25` 
-          : `0 8px 32px -8px ${currentTheme.primary}10`,
-      }}
+      className={`group min-w-0 ${featured ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12' : 'flex h-full flex-col'}`}
     >
-      {/* Content Container */}
-      <div className={`p-8 flex flex-col flex-grow z-10 ${isWide ? 'lg:w-[55%]' : 'w-full'} order-2 ${isWide ? 'lg:order-1' : ''}`}>
-        <div className="mb-auto">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex gap-2 flex-wrap">
-              {project.tech.slice(0, 3).map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1.5 text-[14px] font-semibold rounded-md tracking-wide"
-                  style={{
-                    backgroundColor: `${currentTheme.primary}15`,
-                    color: currentTheme.primary,
-                    border: `1px solid ${currentTheme.primary}40`
-                  }}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-            <div className="flex gap-4 text-current opacity-60">
-              {project.github && (
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:opacity-100 hover:scale-110 transition-all duration-200" aria-label="GitHub">
-                  <FiGithub size={22} />
-                </a>
-              )}
-              {project.link && (
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:opacity-100 hover:scale-110 transition-all duration-200" aria-label="Live Demo">
-                  <FiExternalLink size={22} />
-                </a>
-              )}
-            </div>
+      <div className={`relative aspect-video w-full overflow-hidden rounded-xl border ${hairline} ${featured ? 'lg:col-span-7' : ''}`}>
+        {imgError ? (
+          <div className="absolute inset-0 flex items-center justify-center gap-2 text-sm opacity-70">
+            <ImageOff size={18} aria-hidden="true" />
+            Preview unavailable
           </div>
-
-          <h3 className="text-2xl sm:text-3xl font-bold mb-4 tracking-tight transition-colors group-hover:text-current">
-            {project.title}
-          </h3>
-          
-          <p className="text-[16px] opacity-75 mb-6 leading-relaxed line-clamp-3 font-medium">
-            {project.description}
-          </p>
-        </div>
-
-        <div className="mt-6 pt-5 flex items-center justify-between" style={{ borderTop: `1px dashed ${currentTheme.primary}30` }}>
-           <span className="text-[14px] font-bold uppercase tracking-wider opacity-70">
-             {project.features[0]} &middot; {project.features[1]}
-           </span>
-           {project.link && (
-             <a href={project.link} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:translate-x-2 group-hover:shadow-lg" style={{ backgroundColor: currentTheme.primary, color: currentTheme.primaryText }}>
-               <FiArrowRight size={18} />
-             </a>
-           )}
-        </div>
-      </div>
-
-      {/* Image Container */}
-      <div className={`relative overflow-hidden bg-black/5 z-10 ${isWide ? 'lg:w-[45%] min-h-[250px] lg:min-h-full' : 'w-full h-[220px] sm:h-[260px]'} order-1 ${isWide ? 'lg:order-2' : ''}`}>
-        <button
-          className="w-full h-full cursor-pointer bg-transparent border-none p-0 block outline-none relative"
-          onClick={() => onImageClick(project.image)}
-          aria-label={`View ${project.title} screenshot`}
-        >
-          <Image
-            src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            fill
-            className="transition-transform duration-700 ease-out group-hover:scale-105"
-            style={{ objectFit: "cover", objectPosition: "center", display: imgError ? 'none' : 'block' }}
-            onError={() => setImgError(true)}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            unoptimized={true}
-          />
-        </button>
-        
-        {imgError && (
-          <div
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-            style={{
-              background: `linear-gradient(135deg, ${currentTheme.primary}10, ${currentTheme.accent}20)`,
-            }}
+        ) : (
+          <button
+            type="button"
+            className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4"
+            onClick={() => onImageClick(project.image)}
+            aria-label={`View ${project.title} screenshot`}
           >
-            <div className="flex flex-col items-center justify-center text-center p-4">
-              <FiGlobe size={32} style={{ color: currentTheme.primary, opacity: 0.5 }} className="mb-3" />
-              <p className="text-[14px] font-medium" style={{ color: currentTheme.primary }}>Preview Unavailable</p>
-            </div>
-          </div>
+            <Image
+              src={project.image}
+              alt={`Screenshot of ${project.title}`}
+              fill
+              className={`h-full w-full ${project.preserveThumbnailEdges
+                ? 'object-fill'
+                : `object-cover ${project.thumbnailPosition ?? 'object-top origin-top'} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]`}`}
+              onError={() => setImgError(true)}
+              sizes={featured ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
+              unoptimized
+            />
+          </button>
         )}
       </div>
-    </motion.div>
+
+      <div className={`flex min-w-0 flex-col ${featured ? 'lg:col-span-5' : 'flex-1 pt-4'}`}>
+        {featured && <p className="mb-2 text-xs font-semibold uppercase tracking-widest opacity-60">Featured</p>}
+        <h3 className={`tracking-tight ${featured ? 'text-3xl font-bold sm:text-4xl' : 'text-xl font-semibold'}`}>
+          {project.title}
+        </h3>
+        <p className="mt-1 truncate text-sm opacity-70">
+          {project.tech.slice(0, 3).join(' · ')}
+        </p>
+        <p className={`leading-relaxed opacity-85 ${featured ? 'mb-4 mt-4 max-w-sm text-base' : 'mb-3 mt-2 text-sm'}`}>
+          {project.description}
+        </p>
+
+        <div className={`mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-sm ${featured ? 'pt-1' : `border-t pt-3 transition-colors duration-200 ${hairline} group-hover:border-current/20`}`}>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 opacity-75 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+              aria-label={`Live demo of ${project.title} (opens in a new tab)`}
+            >
+              Live <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 opacity-75 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+              aria-label={`GitHub repository for ${project.title} (opens in a new tab)`}
+            >
+              GitHub <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
   );
 };
 
+export const ProjectGrid = ({ items = allProjects, darkMode, onImageClick }) => (
+  <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+    {items.map(project => (
+      <ProjectCard
+        key={project.title}
+        project={project}
+        darkMode={darkMode}
+        onImageClick={onImageClick}
+      />
+    ))}
+  </div>
+);
+
 const ProjectsSection = ({ sectionRef, onImageClick }) => {
-  const { currentTheme } = useTheme();
+  const { darkMode, currentTheme } = useTheme();
 
   return (
     <section
@@ -220,9 +201,9 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
           variants={staggerContainer}
-          className="flex flex-col gap-16"
+          className="flex flex-col gap-10 sm:gap-12"
         >
-          <div className="flex flex-col items-center justify-center text-center mb-10 sm:mb-16">
+          <div className="text-center">
             <motion.div variants={fadeInUp} className="max-w-2xl mx-auto">
               <motion.h2
                 className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 tracking-tight"
@@ -244,32 +225,13 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
             </motion.div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-            {projects.map((project, index) => {
-              // Create the bento grid spans
-              const spanClasses = 
-                index === 0 ? "md:col-span-12 lg:col-span-7" :
-                index === 1 ? "md:col-span-6 lg:col-span-5" :
-                index === 2 ? "md:col-span-6 lg:col-span-4" :
-                index === 3 ? "md:col-span-6 lg:col-span-4" :
-                index === 4 ? "md:col-span-6 lg:col-span-4" :
-                index === 5 ? "md:col-span-12 lg:col-span-12" : "md:col-span-12";
-              
-              const isWide = index === 0 || index === 5;
-
-              return (
-                <ProjectCard 
-                  key={project.title}
-                  project={project}
-                  index={index}
-                  isWide={isWide}
-                  spanClasses={spanClasses}
-                  onImageClick={onImageClick}
-                  currentTheme={currentTheme}
-                />
-              );
-            })}
-          </div>
+          <ProjectCard project={projects.budgetly} darkMode={darkMode} onImageClick={onImageClick} featured />
+          <ProjectGrid items={selectedProjects} darkMode={darkMode} onImageClick={onImageClick} />
+          <motion.div variants={fadeInUp} className="text-center">
+            <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100">
+              View all projects <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>
