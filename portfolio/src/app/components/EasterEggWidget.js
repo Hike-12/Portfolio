@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Telescope, X, Lock, Unlock } from 'lucide-react';
+import { Telescope, X, Lock, Check } from 'lucide-react';
 import { useEasterEggs } from './EasterEggContext';
 import { useTheme } from './ThemeContext';
 
@@ -16,7 +16,7 @@ const SECRETS = [
 
 const EasterEggWidget = () => {
   const { unlockedEggs, justUnlocked, isMounted } = useEasterEggs();
-  const { currentTheme } = useTheme();
+  const { darkMode, currentTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [revealedHints, setRevealedHints] = useState({});
 
@@ -62,22 +62,17 @@ const EasterEggWidget = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="absolute inset-0 backdrop-blur-sm"
-              style={{ backgroundColor: `${currentTheme.background}80` }}
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             />
             
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative z-10 w-full max-w-md max-h-full p-6 rounded-2xl border shadow-2xl overflow-y-auto overscroll-contain"
-              style={{
-                backgroundColor: currentTheme.cardBg,
-                borderColor: currentTheme.cardBorder,
-                color: currentTheme.foreground
-              }}
+              className={`relative z-10 max-h-full w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border p-5 shadow-2xl backdrop-blur-xl sm:p-6 ${darkMode ? 'border-white/10 bg-[#0A0A0A]/90' : 'border-black/10 bg-[#F1EFEC]/95'}`}
+              style={{ color: currentTheme.foreground }}
             >
-              <div className="flex justify-between items-center mb-6">
+              <div className="mb-4 flex items-start justify-between gap-3">
                 <div 
                   className={unlockedEggs.length === SECRETS.length ? "cursor-pointer hover:opacity-80 transition-opacity" : ""}
                   onClick={() => {
@@ -88,9 +83,10 @@ const EasterEggWidget = () => {
                   title={unlockedEggs.length === SECRETS.length ? "Click to replay meteor shower" : ""}
                 >
                   <h3 className="text-xl font-bold flex items-center gap-2">
-                    <Telescope size={20} color={currentTheme.primary} />
+                    <Telescope size={20} color={currentTheme.primary} aria-hidden="true" />
                     Secrets Discovered
                   </h3>
+                  <p className="mt-1 text-xs tabular-nums opacity-65">{unlockedEggs.length} / {SECRETS.length}</p>
                   {unlockedEggs.length === SECRETS.length ? (
                     <p className="text-sm font-semibold mt-1" style={{ color: currentTheme.primary }}>
                       Universe Unlocked (Click here to replay the cosmic finale)
@@ -102,56 +98,48 @@ const EasterEggWidget = () => {
                   )}
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close secrets"
-                  className="p-2 rounded-full hover:opacity-70 transition-opacity"
-                  style={{ backgroundColor: `${currentTheme.foreground}10` }}
+                  className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full opacity-75 transition-opacity hover:opacity-100"
                 >
-                  <X size={16} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="space-y-3">
+              <ul role="list">
                 {SECRETS.map((secret) => {
                   const isUnlocked = unlockedEggs.includes(secret.id);
                   const isRevealed = revealedHints[secret.id];
+                  const Row = isUnlocked ? 'div' : 'button';
 
                   return (
-                    <div
+                    <li
                       key={secret.id}
-                      onClick={() => !isUnlocked && revealHint(secret.id)}
-                      className={`p-4 rounded-xl border transition-all ${!isUnlocked && !isRevealed ? 'cursor-pointer hover:scale-[1.02]' : ''}`}
-                      style={{
-                        borderColor: isUnlocked ? currentTheme.primary : currentTheme.cardBorder,
-                        backgroundColor: isUnlocked ? `${currentTheme.primary}10` : 'transparent'
-                      }}
+                      className={`border-b last:border-b-0 ${darkMode ? 'border-white/10' : 'border-black/10'}`}
                     >
-                      <div className="flex items-center gap-3 mb-1">
+                      <Row
+                        {...(!isUnlocked && { type: 'button', onClick: () => revealHint(secret.id), 'aria-expanded': Boolean(isRevealed) })}
+                        className={`flex w-full items-start gap-3 py-3 text-left ${isUnlocked ? '' : 'group cursor-pointer'}`}
+                      >
                         {isUnlocked ? (
-                          <Unlock size={16} color={currentTheme.primary} />
+                          <Check size={17} className="mt-0.5 shrink-0" color={currentTheme.primary} aria-hidden="true" />
                         ) : (
-                          <Lock size={16} className="opacity-50" />
+                          <Lock size={16} className="mt-0.5 shrink-0 opacity-60" aria-hidden="true" />
                         )}
-                        <h4 className={`font-semibold ${!isUnlocked ? 'opacity-50' : ''}`}>
-                          {isUnlocked ? secret.title : 'Locked Secret'}
-                        </h4>
-                      </div>
-                      
-                      <div className="text-sm pl-7">
-                        {isUnlocked ? (
-                          <div className="flex flex-col gap-1">
-                            <span className="opacity-90 italic text-xs" style={{ color: currentTheme.primary }}>&quot;{secret.lockedHint}&quot;</span>
-                          </div>
-                        ) : isRevealed ? (
-                          <span className="italic opacity-90" style={{ color: currentTheme.primary }}>&quot;{secret.lockedHint}&quot;</span>
-                        ) : (
-                          <span className="opacity-50 text-xs flex items-center gap-1">Click to reveal hint</span>
-                        )}
-                      </div>
-                    </div>
+                        <span className="min-w-0">
+                          <span className={`block text-sm font-semibold ${isUnlocked ? '' : 'opacity-80 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'}`}>
+                            {isUnlocked ? secret.title : 'Locked Secret'}
+                          </span>
+                          <span className="mt-1 block text-xs leading-relaxed opacity-75">
+                            {isUnlocked || isRevealed ? <>&quot;{secret.lockedHint}&quot;</> : 'Click to reveal hint'}
+                          </span>
+                        </span>
+                      </Row>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </motion.div>
           </div>
         )}
