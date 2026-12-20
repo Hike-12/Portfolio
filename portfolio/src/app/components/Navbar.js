@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 import { useEasterEggs } from './EasterEggContext';
+import { introSignature } from './introSignature';
 
 const navItems = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
 
@@ -157,35 +158,32 @@ const Navbar = ({ onShowPdfModal }) => {
         variants={navVariants}
         initial="hidden"
         animate="visible"
-        className={`fixed top-0 left-0 right-0 z-50${darkMode ? '' : ' backdrop-blur-md'}`}
-        style={darkMode ? {
-          background: `linear-gradient(${currentTheme.background} 55%, transparent)`
-        } : {
-          backgroundColor: `${currentTheme.background}80`,
-          borderBottom: `1px solid ${currentTheme.cardBorder}`
+        className="fixed top-0 left-0 right-0 z-50"
+        style={{
+          background: `linear-gradient(${currentTheme.background} 55%, transparent)`,
+          borderBottom: darkMode ? undefined : '1px solid transparent',
         }}
       >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4">
         <div className="flex justify-between items-center">
-          <motion.div
+          <motion.button
+            type="button"
+            aria-label="Home"
             whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-            className="w-10 h-10 flex items-center justify-center rounded-lg cursor-pointer"
-            style={{
-              backgroundColor: currentTheme.primary,
-            }}
+            className="size-11 flex items-center justify-center rounded-md cursor-pointer"
+            style={{ backgroundColor: currentTheme.primary, color: currentTheme.primaryText }}
             onClick={() => scrollToSection('home')}
           >
-            <span
-              className="text-2xl font-bold"
-              style={{
-                color: currentTheme.primaryText,
-                fontFamily: 'var(--font-dancing-script)'
-              }}
+            <svg
+              viewBox="-94 -750 532 770"
+              className="h-6 w-5"
+              fill="currentColor"
+              aria-hidden="true"
             >
-              A
-            </span>
-          </motion.div>
+              <path d={introSignature.letters[0].outline} transform="scale(1 -1)" />
+            </svg>
+          </motion.button>
 
           {/* Desktop Navigation */}
           <nav aria-label="Main navigation" className="hidden md:flex space-x-3 lg:space-x-8 items-center">
@@ -230,6 +228,7 @@ const Navbar = ({ onShowPdfModal }) => {
               aria-label="View resume"
             >
               Resume
+              <ArrowUpRight size={14} className="ml-1 opacity-60" aria-hidden="true" />
             </motion.button>
           </nav>
 
@@ -317,11 +316,12 @@ const Navbar = ({ onShowPdfModal }) => {
                 whileHover={{ scale: 1.02, x: 4 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="capitalize text-left py-3 px-2 min-h-[44px] cursor-pointer transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2"
+                className="flex items-center capitalize text-left py-3 px-2 min-h-[44px] cursor-pointer transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2"
                 style={{ color: currentTheme.primary, '--tw-ring-color': currentTheme.primary }}
                 aria-label="View resume"
               >
                 Resume
+                <ArrowUpRight size={14} className="ml-1 opacity-60" aria-hidden="true" />
               </motion.button>
             </div>
           </motion.div>

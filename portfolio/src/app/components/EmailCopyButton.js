@@ -1,13 +1,20 @@
-import { toast } from 'react-toastify';
+import { cssTransition, toast } from 'react-toastify';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useEasterEggs } from './EasterEggContext';
+import { useTheme } from './ThemeContext';
+
+const copyToastTransition = cssTransition({
+  enter: 'email-copy-toast-enter',
+  exit: 'Toastify--animate Toastify__bounce-exit--bottom-center',
+});
 
 const EmailCopyButton = ({ currentTheme, justify = 'center', className = '', color }) => {
   const [copied, setCopied] = useState(false);
   const [particles, setParticles] = useState([]);
   const { unlockEgg } = useEasterEggs();
+  const { darkMode } = useTheme();
 
   const textColor = color || currentTheme.primary;
 
@@ -15,7 +22,28 @@ const EmailCopyButton = ({ currentTheme, justify = 'center', className = '', col
     e.preventDefault();
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText('aliqyaan12@gmail.com');
-      toast.success('Email copied to clipboard!');
+      const toastForeground = darkMode ? '#030303' : '#D8CFC4';
+      toast.success('Email copied to clipboard!', {
+        position: 'bottom-center',
+        closeButton: false,
+        hideProgressBar: true,
+        transition: copyToastTransition,
+        icon: <Check size={16} color={toastForeground} aria-hidden="true" />,
+        style: {
+          background: darkMode ? '#D8CFC4' : '#030303',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          borderRadius: '9999px',
+          color: toastForeground,
+          fontFamily: 'inherit',
+          fontSize: '14px',
+          width: 'fit-content',
+          maxWidth: 'calc(100vw - 2rem)',
+          minHeight: 0,
+          padding: '8px 14px',
+          marginBottom: '48px',
+          boxShadow: '0 6px 18px rgba(0, 0, 0, 0.22)',
+        },
+      });
     } else {
       toast.error('Failed to copy email. Please try manually.');
     }

@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Dancing_Script, Plus_Jakarta_Sans, Figtree } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans, Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 
@@ -10,12 +10,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const dancingScript = Dancing_Script({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-dancing-script',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -192,7 +186,7 @@ export default function RootLayout({ children }) {
         <link rel="llms" href="/llms.txt" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} ${plusJakartaSans.variable} ${figtree.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${plusJakartaSans.variable} ${figtree.variable} antialiased`}
       >
         {/* Accessibility: Skip to main content link */}
         <a href="#main-content" className="skip-link">

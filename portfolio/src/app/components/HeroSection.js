@@ -69,12 +69,12 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
           className="space-y-8 sm:space-y-12"
         >
           {/* Responsive Layout Container */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between md:space-x-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-center md:gap-6 lg:gap-8">
             {/* Text Content */}
-            <div className="text-center md:text-left md:flex-1">
+            <div className="min-w-0 text-center md:text-left">
               <motion.h1
                 variants={fadeInUp}
-                className="text-3xl sm:text-5xl md:text-7xl font-bold mb-0 tracking-tight"
+                className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-0 tracking-tight"
                 style={{
                   lineHeight: 1.15,
                   paddingBottom: '0.2em',
@@ -135,7 +135,7 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
                 variants={fadeInUp}
                 className="text-base sm:text-xl md:text-2xl mb-6 sm:mb-10 opacity-80"
               >
-                Full Stack Developer &amp; Computer Engineering Student
+                Full-Stack Developer &amp; Computer Engineering Student
               </motion.p>
 
               <motion.div
@@ -147,7 +147,7 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
                   whileHover={{ scale: 1.03, boxShadow: darkMode ? "0 0 28px rgba(212, 201, 190, 0.35)" : "0 8px 24px rgba(18, 52, 88, 0.25)" }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                  className="min-h-[44px] px-6 py-3 sm:px-8 sm:py-4 rounded-full font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 sm:px-8 sm:py-3 rounded-xl font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer"
                   style={{
                     backgroundColor: currentTheme.primary,
                     color: currentTheme.primaryText,
@@ -164,9 +164,8 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
                   whileHover={{ scale: 1.03, backgroundColor: darkMode ? "rgba(212, 201, 190, 0.12)" : "rgba(18, 52, 88, 0.08)" }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                  className="min-h-[44px] px-6 py-3 sm:px-8 sm:py-4 rounded-full border-2 font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 inline-flex items-center cursor-pointer"
+                  className={`min-h-[44px] px-6 py-2.5 sm:px-8 sm:py-3 rounded-xl border-2 font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 inline-flex items-center cursor-pointer ${darkMode ? 'border-white/25 hover:border-white/50' : 'border-current'}`}
                   style={{
-                    borderColor: currentTheme.primary,
                     color: currentTheme.primary,
                     '--tw-ring-color': currentTheme.primary
                   }}
@@ -185,21 +184,20 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
               <figure className="relative">
                 {/* Ambient Warm Golden Backlight Glow */}
                 <div
-                  className="absolute -inset-3 sm:-inset-4 rounded-3xl opacity-75 blur-2xl transition-all duration-700 pointer-events-none -z-10"
+                  className="absolute -inset-3 sm:-inset-4 rounded-3xl blur-2xl transition-all duration-700 pointer-events-none -z-10"
                   style={{
                     background: darkMode
-                      ? 'radial-gradient(circle, rgba(220, 180, 120, 0.28) 0%, rgba(212, 201, 190, 0.1) 45%, transparent 75%)'
-                      : 'radial-gradient(circle, rgba(18, 52, 88, 0.18) 0%, transparent 70%)'
+                      ? 'radial-gradient(circle, rgba(220, 180, 120, 0.12), transparent 75%)'
+                      : 'radial-gradient(circle, rgba(18, 52, 88, 0.135) 0%, transparent 70%)'
                   }}
                   aria-hidden="true"
                 />
 
                 <div
-                  className="w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-3xl border-2 shadow-2xl flex items-center justify-center relative overflow-hidden"
+                  className={`w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-3xl flex items-center justify-center relative overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border ${darkMode ? 'after:border-white/10' : 'after:border-black/10'}`}
                   style={{
-                    borderColor: darkMode ? 'rgba(212, 201, 190, 0.4)' : currentTheme.primary,
                     boxShadow: darkMode
-                      ? '0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 30px -5px rgba(220, 180, 120, 0.2)'
+                      ? '0 14px 32px -14px rgba(0, 0, 0, 0.7), 0 0 18px -6px rgba(220, 180, 120, 0.12)'
                       : '0 20px 40px -15px rgba(18, 52, 88, 0.25)'
                   }}
                 >

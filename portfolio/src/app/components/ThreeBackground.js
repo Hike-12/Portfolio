@@ -44,7 +44,7 @@ const ThreeBackground = () => {
     if (prefersReducedMotion) return;
 
     let animationId;
-    let scene, camera, renderer, particlesMesh, particlesGeometry, particlesMaterial;
+    let scene, camera, renderer, particlesMesh, particlesGeometry, particlesMaterial, starTexture;
     let lineMaterial, lineGeometry, lineMesh;
     let raycaster, mousePlane, mouseTarget;
 
@@ -168,11 +168,25 @@ const ThreeBackground = () => {
           }
         };
 
+        const starCanvas = document.createElement('canvas');
+        starCanvas.width = starCanvas.height = 64;
+        const starContext = starCanvas.getContext('2d');
+        const glow = starContext.createRadialGradient(32, 32, 0, 32, 32, 32);
+        glow.addColorStop(0, 'white');
+        glow.addColorStop(0.35, 'rgba(255, 255, 255, 0.8)');
+        glow.addColorStop(0.7, 'rgba(255, 255, 255, 0.22)');
+        glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        starContext.fillStyle = glow;
+        starContext.fillRect(0, 0, 64, 64);
+        starTexture = new THREE.CanvasTexture(starCanvas);
+
         particlesMaterial = new THREE.PointsMaterial({
-          size: 0.02,
+          size: 0.026,
+          map: starTexture,
           vertexColors: true,
           transparent: true,
-          opacity: 0.8,
+          depthWrite: false,
+          opacity: 0.95,
           sizeAttenuation: true
         });
 
@@ -621,6 +635,7 @@ const ThreeBackground = () => {
 
       if (particlesGeometry) particlesGeometry.dispose();
       if (particlesMaterial) particlesMaterial.dispose();
+      if (starTexture) starTexture.dispose();
       if (lineGeometry) lineGeometry.dispose();
       if (lineMaterial) lineMaterial.dispose();
       if (renderer) {

@@ -1,7 +1,6 @@
 "use client";
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code, Globe, BrainCircuit } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 import EmailCopyButton from './EmailCopyButton';
 
@@ -74,29 +73,27 @@ const staggerContainer = {
 const focusAreas = [
   {
     title: 'Full-Stack Development',
-    icon: <Code size={30} />,
-    description: 'Creating seamless user experiences with modern frameworks and clean code'
+    description: 'Building web apps from interface to backend.'
   },
   {
     title: 'Interactive 3D & VR',
-    icon: <Globe size={30} />,
-    description: 'Building immersive digital experiences with Three.js and WebVR'
+    description: 'Immersive experiences with Three.js and WebVR.'
   },
   {
     title: 'AI Integration',
-    icon: <BrainCircuit size={30} />,
-    description: 'Incorporating intelligent features to enhance application capabilities'
+    description: 'Adding AI-powered features to web apps.'
   }
 ];
 
 const AboutSection = ({ sectionRef }) => {
-  const { currentTheme } = useTheme();
+  const { darkMode, currentTheme } = useTheme();
+  const mutedLabelOpacity = darkMode ? 'opacity-60' : 'opacity-80';
 
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="py-14 sm:py-16 px-3 sm:px-6"
+      className="scroll-mt-20 px-3 pt-20 pb-14 sm:px-6 sm:pt-24 sm:pb-16"
       aria-label="About me"
     >
       <div className="max-w-6xl mx-auto">
@@ -121,12 +118,10 @@ const AboutSection = ({ sectionRef }) => {
             </span>
           </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
-            <motion.div
-              className="space-y-4 sm:space-y-6 text-justify"
-            >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12">
+            <div className="space-y-4">
               <MaskTextReveal 
-                text="Hey! I am Aliqyaan Mahimwala, a 20 year old Computer Engineering student at Fr. CRCE in Bandra, Mumbai. I am a full stack web developer who enjoys building clean, smooth, and user friendly web apps that people actually like using."
+                text="Hey! I am Aliqyaan Mahimwala, a 21-year-old Computer Engineering student at Fr. CRCE in Bandra, Mumbai. I am a full stack web developer who enjoys building clean, smooth, and user friendly web apps that people actually like using."
                 className="text-base sm:text-lg leading-relaxed"
                 delay={0.1}
               />
@@ -148,99 +143,44 @@ const AboutSection = ({ sectionRef }) => {
                 className="text-base sm:text-lg leading-relaxed font-medium mt-2"
                 delay={1.0}
               />
-
-
-              <motion.div variants={fadeInUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
-                <div
-                  className="p-4 sm:p-6 rounded-2xl"
-                  style={{
-                    backgroundColor: currentTheme.cardBg,
-                    borderLeft: `4px solid ${currentTheme.primary}`,
-                  }}
-                >
-                  <h4
-                    className="font-semibold mb-2"
-                    style={{ color: currentTheme.primary }}
-                  >
+              <motion.div variants={fadeInUp} className="mt-6 grid grid-cols-1 gap-4 border-t border-current/10 pt-6 sm:mt-8 sm:grid-cols-2 sm:gap-6">
+                <div>
+                  <h3 className={`mb-2 text-xs font-semibold uppercase tracking-widest ${mutedLabelOpacity}`}>
                     Education
-                  </h4>
+                  </h3>
                   <p>B.E. Computer Engineering</p>
                   <p>CGPA: 9.6</p>
                 </div>
 
-                <div
-                  className="p-4 sm:p-6 rounded-2xl"
-                  style={{
-                    backgroundColor: currentTheme.cardBg,
-                    borderLeft: `4px solid ${currentTheme.accent}`,
-                  }}
-                >
-                  <h4
-                    className="font-semibold mb-2"
-                    style={{ color: currentTheme.accent }}
-                  >
+                <div>
+                  <h3 className={`mb-2 text-xs font-semibold uppercase tracking-widest ${mutedLabelOpacity}`}>
                     Contact
-                  </h4>
+                  </h3>
                   <EmailCopyButton currentTheme={currentTheme} color={currentTheme.accent} justify="start" className="mt-1" />
                 </div>
               </motion.div>
-            </motion.div>
+            </div>
 
             <motion.div variants={fadeInUp}>
-              <div
-                className="p-6 sm:p-8 rounded-3xl relative overflow-hidden"
-                style={{
-                  backgroundColor: currentTheme.cardBg,
-                  border: `1px solid ${currentTheme.cardBorder}`,
-                }}
-              >
-                <div
-                  className="absolute top-0 right-0 w-32 h-32 rounded-full -translate-y-16 translate-x-16 opacity-10"
-                  style={{
-                    background: `radial-gradient(circle, ${currentTheme.primary}, ${currentTheme.accent})`
-                  }}
-                ></div>
-
-                <h3 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 tracking-tight" style={{ paddingBottom: '0.1em' }}>
-                  Areas of Focus
-                </h3>
-
-                <div className="space-y-4 sm:space-y-6">
-                  {focusAreas.map((item) => (
-                    <motion.div
-                      key={item.title}
-                      whileHover={{ scale: 1.02, x: 4 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                      className="p-5 rounded-xl border flex items-start gap-4 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2"
-                      style={{
-                        borderColor: currentTheme.cardBorder,
-                        '--tw-ring-color': currentTheme.primary
-                      }}
-                      tabIndex={0}
-                      role="article"
-                      aria-label={`${item.title}: ${item.description}`}
-                    >
-                      <div
-                        className="p-3 rounded-lg flex items-center justify-center min-w-[48px] min-h-[48px]"
-                        style={{
-                          backgroundColor: `${currentTheme.primary}15`,
-                          color: currentTheme.primary
-                        }}
-                      >
-                        {React.cloneElement(item.icon, {
-                          color: currentTheme.primary,
-                          size: 30
-                        })}
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-1" style={{ color: 'inherit' }}>{item.title}</h4>
-                        <p className="text-sm opacity-80" style={{ color: 'inherit' }}>{item.description}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+              <h3 className="mb-2 text-xl font-semibold tracking-tight sm:text-2xl">
+                Areas of Focus
+              </h3>
+              <ol role="list" className="pr-1">
+                {focusAreas.map((item, index) => (
+                  <li
+                    key={item.title}
+                    className="group flex items-baseline gap-4 border-b border-current/10 py-5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:translate-x-1"
+                  >
+                    <span aria-hidden="true" className={`text-xs tabular-nums tracking-widest ${mutedLabelOpacity}`} style={{ color: currentTheme.primary }}>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h4 className="font-semibold opacity-90 transition-opacity group-hover:opacity-100">{item.title}</h4>
+                      <p className={`mt-1 text-sm leading-relaxed transition-opacity group-hover:opacity-100 ${darkMode ? 'opacity-70' : 'opacity-85'}`}>{item.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </motion.div>
           </div>
         </motion.div>
