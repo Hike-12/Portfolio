@@ -5,77 +5,11 @@ import { ArrowRight, ArrowUpRight, ImageOff } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from './ThemeContext';
-
+import ProjectVideo from './ProjectVideo';
+import { selectedProjects } from '../projects/selected';
 import { sectionReveal } from './sectionReveal';
 
-const projects = {
-  restaurant: {
-    title: 'Restaurant Booking System',
-    description: 'Restaurant reservations with VR previews, QR code check-ins, and a chatbot.',
-    tech: ['React', 'Django', 'SQLite', 'WebVR', 'QR Codes'],
-    link: "https://coffee-cup-gamma.vercel.app/",
-    github: 'https://github.com/Hike-12/Restaurant-Booking',
-    image: '/Restaurant.png',
-    preserveThumbnailEdges: true,
-  },
-  scribe: {
-    title: "Notes App (Scribe)",
-    description: "Real-time collaborative note-taking with rich text editing, live cursors, sharing, and PDF export.",
-    tech: ["React", "Django", "Yjs", "WebSocket"],
-    github: "https://github.com/Hike-12/Notes-App",
-    link: "https://scribe-ruddy.vercel.app/",
-    image: "/Scribe.png",
-    thumbnailPosition: 'object-left-top origin-top-left'
-  },
-  solarSystem: {
-    title: 'Solar System 3D',
-    description: 'Explore a realistic 3D solar system with orbital mechanics.',
-    tech: ['Three.js', 'WebGL', 'JavaScript'],
-    link: 'https://solar-system-mu-amber.vercel.app/',
-    github: 'https://github.com/Hike-12/SolarSystem',
-    image: '/SolarSystem.png',
-    thumbnailPosition: 'object-right-top origin-top-right'
-  },
-  workspaces: {
-    title: 'Workspaces',
-    description: 'A workspace management dashboard with collaborative features using WebSockets and WebRTC.',
-    tech: ['Express', 'React', 'Node.js'],
-    github: 'https://github.com/Hike-12/Workspaces',
-    link: 'https://focalpoint-gamma.vercel.app/',
-    image: '/Work.png'
-  },
-  particles: {
-    title: 'Particles to Dust',
-    description: 'A visually striking landing page made with Three.js and React Three Fiber, featuring a dynamic particles effect.',
-    tech: ['React', 'Three.js', 'R3F'],
-    link: 'https://particles-to-dust.vercel.app/',
-    github: 'https://github.com/Hike-12/particles',
-    image: '/Dust.png',
-    thumbnailPosition: 'object-right-top origin-top-right',
-  },
-  budgetly: {
-    title: 'Budgetly',
-    description: 'Track spending, plan budgets, and see where your money goes across web and mobile.',
-    tech: ['Next.js', 'React Native', 'MongoDB', 'Node.js'],
-    github: 'https://github.com/Hike-12/budget',
-    link: 'https://budget-tracker-hike.vercel.app/',
-    image: '/Budgetly.png',
-  },
-  /* 
-  habitz: {
-    title: 'Habitz – Habit Tracker',
-    description: 'A gamified, AI-powered habit tracker with social accountability, challenges, and real-time visualizations. Keep your streaks alive.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Groq AI'],
-    features: ['Streak Tracker', 'AI Coach', 'Visualizer'],
-    github: 'https://github.com/Hike-12/HackHazard',
-    link: 'https://habitz-three.vercel.app/',
-    image: '/HabitTracker.png'
-  }, 
-  */
-};
-
-const allProjects = Object.values(projects);
-const selectedProjects = [projects.scribe, projects.restaurant, projects.solarSystem];
+const [featuredProject, ...otherProjects] = selectedProjects;
 
 let returnToSelectedWorks = false;
 
@@ -83,7 +17,7 @@ export function requestSelectedWorksScroll() {
   returnToSelectedWorks = true;
 }
 
-const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
+const ProjectCard = React.memo(function ProjectCard({ project, darkMode, featured = false, showDemo, onImageClick }) {
   const [imgError, setImgError] = useState(false);
   const hairline = darkMode === undefined ? 'border-current/10' : darkMode ? 'border-white/10' : 'border-black/10';
 
@@ -104,17 +38,17 @@ const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
             onClick={() => onImageClick(project.image)}
             aria-label={`View ${project.title} screenshot`}
           >
-            <Image
-              src={project.image}
-              alt={`Screenshot of ${project.title}`}
-              fill
-              className={`h-full w-full ${project.preserveThumbnailEdges
-                ? 'object-fill'
-                : `object-cover ${project.thumbnailPosition ?? 'object-top origin-top'} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]`}`}
-              onError={() => setImgError(true)}
-              sizes={featured ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
-              unoptimized
-            />
+            <span className="absolute inset-0 origin-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]">
+              <Image
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                fill
+                className="object-cover object-top"
+                onError={() => setImgError(true)}
+                sizes={featured ? '(min-width: 1024px) 600px, 100vw' : '(min-width: 1280px) 384px, (min-width: 768px) 33vw, 100vw'}
+              />
+              {showDemo && project.video && <ProjectVideo src={project.video} />}
+            </span>
           </button>
         )}
       </div>
@@ -143,9 +77,9 @@ const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
               Live <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           )}
-          {project.github && (
+          {project.repo && (
             <a
-              href={project.github}
+              href={`https://github.com/Hike-12/${project.repo}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 opacity-75 transition-opacity hover:opacity-100 focus-visible:opacity-100"
@@ -158,14 +92,15 @@ const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
       </div>
     </article>
   );
-};
+});
 
-export const ProjectGrid = ({ items = allProjects, darkMode, onImageClick }) => (
+export const ProjectGrid = ({ items, darkMode, onImageClick, showDemos = false }) => (
   <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
     {items.map(project => (
       <ProjectCard
         key={project.title}
         project={project}
+        showDemo={showDemos}
         darkMode={darkMode}
         onImageClick={onImageClick}
       />
@@ -222,8 +157,8 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
             </div>
           </div>
 
-          <ProjectCard project={projects.budgetly} darkMode={darkMode} onImageClick={onImageClick} featured />
-          <ProjectGrid items={selectedProjects} darkMode={darkMode} onImageClick={onImageClick} />
+          <ProjectCard project={featuredProject} darkMode={darkMode} onImageClick={onImageClick} featured showDemo />
+          <ProjectGrid items={otherProjects} darkMode={darkMode} onImageClick={onImageClick} showDemos />
           <div className="text-center">
             <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100">
               View all projects <ArrowRight size={16} aria-hidden="true" />

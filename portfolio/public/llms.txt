@@ -23,8 +23,8 @@ Aliqyaan Mahimwala is a 21-year-old full-stack developer and Computer Engineerin
 
 ## Selected Works
 
-- Budgetly is the featured project. The homepage also showcases Notes App (Scribe), Restaurant Booking System (SQLite), and Solar System 3D.
-- The [project archive](https://aliqyaan-mahimwala.vercel.app/projects) also includes Workspaces (WebRTC) and Particles to Dust.
+- The homepage features Budgetly, Tennis Spin, Cmdpal, and Tracer with short video demos.
+- Search the [project archive](https://aliqyaan-mahimwala.vercel.app/projects) by project name or technology for screenshots, live demos, and public repositories.
 
 ## Professional Experience
 

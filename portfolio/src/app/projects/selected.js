@@ -1,0 +1,36 @@
+export const selectedProjects = [
+  {
+    title: 'Budgetly',
+    description: 'Track spending, plan budgets, and see where your money goes across web and mobile.',
+    tech: ['Next.js', 'React Native', 'MongoDB', 'Node.js'],
+    repo: 'budget',
+    link: 'https://budget-tracker-hike.vercel.app/',
+    image: '/projects/budgetly-poster.webp',
+    video: '/projects/budgetly.mp4',
+  },
+  {
+    title: 'Tennis Spin',
+    description: 'Pair your phone as a racket and play a 3D tennis match against an AI opponent.',
+    tech: ['Next.js', 'Three.js', 'WebRTC', 'React Three Fiber', 'TypeScript'],
+    repo: 'Tennis-SPIN',
+    link: 'https://tennis-spin.vercel.app/',
+    image: '/projects/tennis-spin-poster.webp',
+    video: '/projects/tennis-spin.mp4',
+  },
+  {
+    title: 'Cmdpal',
+    description: 'Find terminal commands by task, explore flags, and preview arguments as you type.',
+    tech: ['Go', 'Bubble Tea', 'Lip Gloss'],
+    repo: 'cmdpal',
+    image: '/projects/cmdpal-poster.webp',
+    video: '/projects/cmdpal.mp4',
+  },
+  {
+    title: 'Tracer',
+    description: 'Step through Flask routes in VS Code and watch how each line changes your JSON.',
+    tech: ['TypeScript', 'Python', 'VS Code', 'InlineTrace'],
+    repo: 'tracer',
+    image: '/projects/tracer-poster.webp',
+    video: '/projects/tracer.mp4',
+  },
+];
