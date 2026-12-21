@@ -142,6 +142,8 @@ const ThreeBackground = () => {
         particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
         particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
+        let constellationOpacity = 0;
+        let constellationVisibility = 1;
         updateThreeColorsRef.current = (isDark) => {
           const colorOptions = isDark ?
             ['#D4C9BE', '#789DBC', '#564256'] :
@@ -157,11 +159,9 @@ const ThreeBackground = () => {
             particlesGeometry.attributes.color.needsUpdate = true;
           }
           if (lineMaterial) {
-            // Use the dark blue for light mode, beige for dark mode
             lineMaterial.color.set(isDark ? '#d4c9be' : '#123458');
-            // Scale opacity based on pixel density so it doesn't vanish on Retina displays
-            const pixelRatio = window.devicePixelRatio ? Math.min(window.devicePixelRatio, 2) : 1;
-            lineMaterial.opacity = 0.125 * pixelRatio;
+            constellationOpacity = (isDark ? 0.095 : 0.06) * renderer.getPixelRatio();
+            lineMaterial.opacity = constellationOpacity * constellationVisibility;
           }
           coronaMaterial?.color.set(isDark ? '#D8CFC4' : '#718296');
           if (renderer && scene && camera) {
@@ -195,11 +195,10 @@ const ThreeBackground = () => {
         scene.add(particlesMesh);
 
         // Constellation lines setup
-        const initialPixelRatio = window.devicePixelRatio ? Math.min(window.devicePixelRatio, 2) : 1;
         lineMaterial = new THREE.LineBasicMaterial({
           color: 0xffffff,
           transparent: true,
-          opacity: 0.125 * initialPixelRatio,
+          opacity: 0,
           depthWrite: false
         });
         lineGeometry = new THREE.BufferGeometry();
@@ -248,6 +247,10 @@ const ThreeBackground = () => {
         raycaster = new THREE.Raycaster();
         mousePlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
         mouseTarget = new THREE.Vector3();
+        const constellationCenter = new THREE.Vector3();
+        const localConstellationCenter = new THREE.Vector3();
+        let hasConstellationCenter = false;
+        let lastFrameTime = null;
         
         lastMouseWorldTarget = new THREE.Vector3();
         shockwaveOrigin = new THREE.Vector3();
@@ -272,6 +275,8 @@ const ThreeBackground = () => {
           animationId = requestAnimationFrame(animate);
 
           if (particlesMesh) {
+            const frameDelta = lastFrameTime === null ? 0 : Math.max(0, Math.min(now - lastFrameTime, 50));
+            lastFrameTime = now;
             const currentScrollY = window.scrollY;
             const deltaY = Math.abs(currentScrollY - lastScrollY);
             lastScrollY = currentScrollY;
@@ -290,7 +295,7 @@ const ThreeBackground = () => {
             particlesMesh.rotation.x += mouseY * mouseEffect;
             particlesMesh.rotation.y += mouseX * mouseEffect;
 
-            // Constellation Logic
+            // Target the cursor on the camera plane.
             const mouseVec = new THREE.Vector2(mouseX, mouseY);
             raycaster.setFromCamera(mouseVec, camera);
             raycaster.ray.intersectPlane(mousePlane, mouseTarget);
@@ -325,7 +330,6 @@ const ThreeBackground = () => {
               if (eclipseStartedAt === null) {
                 eclipseStartedAt = now;
                 eclipseReleasedAt = null;
-                unlockEggRef.current('black_hole');
               }
               corona.position.copy(mouseTarget);
             } else if (eclipseStartedAt !== null) {
@@ -354,6 +358,17 @@ const ThreeBackground = () => {
               corona.scale.setScalar((ringRadius + expansion) * 2 / 0.64);
               coronaMaterial.opacity = coronaVisibility * (isDark ? 0.68 : 0.27) * (1 + pulse * 0.08);
               coronaMaterial.rotation = now * 0.00012;
+            }
+
+            if (hasMouseMoved) {
+              if (hasConstellationCenter) {
+                // Keep the line cluster drifting behind the cursor without slowing the star effects.
+                const followTime = isDark ? 180 : 280;
+                constellationCenter.lerp(mouseTarget, 1 - Math.exp(-frameDelta / followTime));
+              } else {
+                constellationCenter.copy(mouseTarget);
+                hasConstellationCenter = true;
+              }
             }
 
             particlesMesh.worldToLocal(mouseTarget);
@@ -598,19 +613,21 @@ const ThreeBackground = () => {
 
             const activeIndices = [];
             const activeRadius = 1.2 + 0.45 * coronaStrength;
-            lineMaterial.opacity = 0.125 * renderer.getPixelRatio() * (1 - coronaVisibility);
+            constellationVisibility = 1 - coronaVisibility;
+            lineMaterial.opacity = constellationOpacity * constellationVisibility;
             const showConstellations = hasMouseMoved && lineMaterial.opacity > 0.003;
+            if (showConstellations) particlesMesh.worldToLocal(localConstellationCenter.copy(constellationCenter));
             const radiusSq = activeRadius * activeRadius;
 
-            // 1. Find particles near mouse
+            // 1. Find particles near the drifting constellation center.
             for (let i = 0; showConstellations && i < 12000; i++) {
               const px = positions[i * 3];
               const py = positions[i * 3 + 1];
               const pz = positions[i * 3 + 2];
               
-              const dx = px - mouseTarget.x;
-              const dy = py - mouseTarget.y;
-              const dz = pz - mouseTarget.z;
+              const dx = px - localConstellationCenter.x;
+              const dy = py - localConstellationCenter.y;
+              const dz = pz - localConstellationCenter.z;
               
               if (dx * dx + dy * dy + dz * dz < radiusSq) {
                 activeIndices.push(i);
@@ -749,9 +766,9 @@ const ThreeBackground = () => {
       });
     }
 
-    window.triggerMassiveMeteorShower = () => {
-      // Spawn 400 meteors all at once
-      for (let i = 0; i < 400; i++) {
+    const triggerMeteorShower = ({ finale = true } = {}) => {
+      const meteorCount = finale ? 400 : 60;
+      for (let i = 0; i < meteorCount; i++) {
         // Uniform diagonal angle so they fall as a beautiful cohesive curtain
         const angle = (Math.random() * 0.2) + Math.PI / 4 + Math.PI / 8;
         // Even slower drift for increased majestic duration
@@ -779,6 +796,7 @@ const ThreeBackground = () => {
         });
       }
     };
+    window.triggerMassiveMeteorShower = triggerMeteorShower;
 
     const handleStarClick = (e) => {
       // Don't spawn star if clicking on buttons or links or inside forms/widgets
@@ -847,6 +865,9 @@ const ThreeBackground = () => {
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('click', handleStarClick);
+      if (window.triggerMassiveMeteorShower === triggerMeteorShower) {
+        delete window.triggerMassiveMeteorShower;
+      }
       if (animationId) {
         cancelAnimationFrame(animationId);
       }

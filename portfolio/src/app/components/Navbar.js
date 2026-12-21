@@ -140,7 +140,7 @@ const Navbar = ({ onShowPdfModal }) => {
             aria-label="Home"
             whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-            className="size-11 flex items-center justify-center rounded-md cursor-pointer"
+            className="size-11 shrink-0 flex items-center justify-center rounded-md cursor-pointer"
             style={{ backgroundColor: currentTheme.primary, color: currentTheme.primaryText }}
             onClick={() => scrollToSection('home')}
           >
@@ -155,7 +155,7 @@ const Navbar = ({ onShowPdfModal }) => {
           </motion.button>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden md:flex space-x-3 lg:space-x-8 items-center">
+          <nav aria-label="Main navigation" className="hidden md:flex space-x-1 lg:space-x-8 items-center">
             {navItems.map((item) => (
               <motion.button
                 key={item}
@@ -163,7 +163,7 @@ const Navbar = ({ onShowPdfModal }) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="capitalize transition-all duration-300 hover:font-medium relative py-2 px-2 min-h-[44px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-md"
+                className="capitalize transition-all duration-300 hover:font-medium relative py-2 px-1 lg:px-2 min-h-[44px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-md"
                 style={{
                   color: activeSection === item ? currentTheme.primary : currentTheme.foreground,
                   opacity: activeSection === item ? 1 : 0.8,
@@ -188,7 +188,7 @@ const Navbar = ({ onShowPdfModal }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="capitalize transition-all duration-300 hover:font-medium relative py-2 px-2 min-h-[44px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-md"
+              className="capitalize transition-all duration-300 hover:font-medium relative py-2 px-1 lg:px-2 min-h-[44px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-md"
               style={{
                 color: currentTheme.primary,
                 opacity: 1,

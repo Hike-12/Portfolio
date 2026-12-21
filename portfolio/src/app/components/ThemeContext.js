@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom';
 const theme = {
   light: {
     background: '#F1EFEC',
-    sectionBg: 'rgba(254, 249, 242, 0.5)',
+    sectionBg: 'transparent',
     foreground: '#123458',
     primary: '#123458',
     secondary: '#D4C9BE',

@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Telescope, X, Lock, Check } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Telescope, X, Lock, Check, RotateCcw } from 'lucide-react';
 import { useEasterEggs } from './EasterEggContext';
 import { useTheme } from './ThemeContext';
 
@@ -17,10 +17,13 @@ const SECRETS = [
 const EasterEggWidget = () => {
   const { unlockedEggs, justUnlocked, isMounted } = useEasterEggs();
   const { darkMode, currentTheme } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [revealedHints, setRevealedHints] = useState({});
 
   if (!isMounted) return null;
+
+  const hasAllSecrets = unlockedEggs.length === SECRETS.length;
 
   const revealHint = (id) => {
     setRevealedHints(prev => ({ ...prev, [id]: true }));
@@ -28,7 +31,7 @@ const EasterEggWidget = () => {
 
   return createPortal(
     <>
-      <div className="fixed bottom-4 right-4 z-50">
+      <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2">
         <motion.button
           onClick={() => setIsOpen(true)}
           initial={{ opacity: 0, y: 20 }}
@@ -52,6 +55,23 @@ const EasterEggWidget = () => {
             {unlockedEggs.length}/5 Secrets
           </span>
         </motion.button>
+        {!prefersReducedMotion && unlockedEggs.includes('shooting_star') && (
+          <button
+            type="button"
+            onClick={() => window.triggerMassiveMeteorShower?.({ finale: hasAllSecrets })}
+            aria-label="Replay meteor shower"
+            title="Replay meteor shower"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2"
+            style={{
+              backgroundColor: `${currentTheme.cardBg}CC`,
+              borderColor: currentTheme.cardBorder,
+              color: currentTheme.primary,
+              '--tw-ring-color': currentTheme.primary,
+            }}
+          >
+            <RotateCcw size={16} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <AnimatePresence>
@@ -74,20 +94,20 @@ const EasterEggWidget = () => {
             >
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div 
-                  className={unlockedEggs.length === SECRETS.length ? "cursor-pointer hover:opacity-80 transition-opacity" : ""}
+                  className={hasAllSecrets ? "cursor-pointer hover:opacity-80 transition-opacity" : ""}
                   onClick={() => {
-                    if (unlockedEggs.length === SECRETS.length && typeof window !== 'undefined' && window.triggerMassiveMeteorShower) {
+                    if (hasAllSecrets && typeof window !== 'undefined' && window.triggerMassiveMeteorShower) {
                       window.triggerMassiveMeteorShower();
                     }
                   }}
-                  title={unlockedEggs.length === SECRETS.length ? "Click to replay meteor shower" : ""}
+                  title={hasAllSecrets ? "Click to replay meteor shower" : ""}
                 >
                   <h3 className="text-xl font-bold flex items-center gap-2">
                     <Telescope size={20} color={currentTheme.primary} aria-hidden="true" />
                     Secrets Discovered
                   </h3>
                   <p className="mt-1 text-xs tabular-nums opacity-65">{unlockedEggs.length} / {SECRETS.length}</p>
-                  {unlockedEggs.length === SECRETS.length ? (
+                  {hasAllSecrets ? (
                     <p className="text-sm font-semibold mt-1" style={{ color: currentTheme.primary }}>
                       Universe Unlocked (Click here to replay the cosmic finale)
                     </p>
