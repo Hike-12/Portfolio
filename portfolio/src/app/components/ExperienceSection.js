@@ -120,7 +120,7 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
           variants={fadeInUp}
           className="mb-4 text-3xl font-bold tracking-tight sm:mb-8 sm:text-4xl"
         >
-          Professional{' '}
+          {'Professional '}
           <span style={{ color: currentTheme.primary }}>Experience</span>
         </motion.h2>
 

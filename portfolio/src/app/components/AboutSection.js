@@ -107,7 +107,7 @@ const AboutSection = ({ sectionRef }) => {
             variants={fadeInUp}
             className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16"
           >
-            About{" "}
+            {"About "}
             <span
               className="bg-clip-text text-transparent"
               style={{

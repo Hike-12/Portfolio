@@ -142,7 +142,7 @@ const ContactSection = ({ sectionRef }) => {
         className="max-w-6xl mx-auto px-6 md:px-10 w-full"
       >
         <motion.h2 variants={fadeInUp} className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          Let&apos;s{' '}
+          {"Let's "}
           <span style={{ color: currentTheme.primary }}>Connect</span>
         </motion.h2>
 

@@ -89,7 +89,7 @@ const SkillsSection = ({ sectionRef }) => {
             className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16 tracking-tight"
             style={{ paddingBottom: '0.2em' }}
           >
-            Technical{" "}
+            {"Technical "}
             <span
               className="bg-clip-text text-transparent"
               style={{

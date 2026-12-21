@@ -32,8 +32,8 @@ export const viewport = {
 }
 
 const SITE_URL = 'https://aliqyaan-mahimwala.vercel.app';
-const SITE_TITLE = 'Aliqyaan Mahimwala | Full Stack Developer & Portfolio';
-const SITE_DESCRIPTION = 'Aliqyaan Mahimwala is a Full Stack Developer and Computer Engineering student specializing in modern web applications, interactive 3D experiences, and AI integration. Explore projects, skills, and get in touch.';
+const SITE_TITLE = 'Aliqyaan Mahimwala | Full-Stack Developer Portfolio';
+const SITE_DESCRIPTION = 'Aliqyaan Mahimwala is a 21-year-old full-stack developer and Computer Engineering student in Mumbai. Explore his web, interactive 3D, and AI projects.';
 
 export const metadata = {
   // Core SEO
@@ -52,7 +52,7 @@ export const metadata = {
   // Keywords
   keywords: [
     'Aliqyaan Mahimwala',
-    'Full Stack Developer',
+    'Full-Stack Developer',
     'Computer Engineering',
     'Web Developer',
     'React Developer',
@@ -91,7 +91,7 @@ export const metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Aliqyaan Mahimwala — Full Stack Developer Portfolio',
+        alt: 'Aliqyaan Mahimwala — Full-Stack Developer Portfolio',
         type: 'image/png',
       },
     ],
@@ -135,7 +135,7 @@ export default function RootLayout({ children }) {
     url: SITE_URL,
     image: `${SITE_URL}/Me.jpg`,
     email: 'mailto:aliqyaan12@gmail.com',
-    jobTitle: 'Full Stack Developer',
+    jobTitle: 'Full-Stack Developer',
     description: SITE_DESCRIPTION,
     alumniOf: {
       '@type': 'CollegeOrUniversity',
@@ -148,7 +148,7 @@ export default function RootLayout({ children }) {
       },
     },
     knowsAbout: [
-      'Full Stack Development',
+      'Full-Stack Development',
       'React',
       'Next.js',
       'Django',

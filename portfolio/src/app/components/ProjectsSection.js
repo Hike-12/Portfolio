@@ -227,7 +227,7 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
                 className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 tracking-tight"
                 style={{ paddingBottom: '0.1em' }}
               >
-                Selected{" "}
+                {"Selected "}
                 <span
                   className="bg-clip-text text-transparent"
                   style={{

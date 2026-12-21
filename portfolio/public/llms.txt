@@ -1,10 +1,10 @@
 # Aliqyaan Mahimwala — Portfolio
 
-> Full Stack Developer & Computer Engineering Student
+> Full-Stack Developer & Computer Engineering Student
 
 ## About
 
-Aliqyaan Mahimwala is a 20-year-old Computer Engineering student at Fr. Conceicao Rodrigues College of Engineering (Fr. CRCE) in Bandra, Mumbai. He is a full stack web developer who specializes in building clean, smooth, and user-friendly web applications.
+Aliqyaan Mahimwala is a 21-year-old full-stack developer and Computer Engineering student at Fr. Conceicao Rodrigues College of Engineering (Fr. CRCE) in Bandra, Mumbai. His work includes web apps, interactive 3D experiences, and AI integration.
 
 ## Areas of Expertise
 
@@ -14,11 +14,23 @@ Aliqyaan Mahimwala is a 20-year-old Computer Engineering student at Fr. Conceica
 
 ## Technical Skills
 
-- **Frontend**: React, Next.js, HTML, CSS, JavaScript, TypeScript, Tailwind CSS, Framer Motion, Three.js
-- **Backend**: Django, Node.js, Express, Python
-- **Databases**: PostgreSQL, MongoDB, Supabase
-- **Tools & DevOps**: Git, GitHub, Vercel, Docker
-- **AI/ML**: Integration of AI models and APIs
+- **Languages**: JavaScript, Python, HTML, CSS
+- **Frontend**: React, Tailwind CSS, Three.js, WebGL, WebVR
+- **Backend**: Node.js, Express.js, Django, Flask, FastAPI
+- **Databases**: MongoDB, MySQL, PostgreSQL
+- **Tools & Platforms**: Git, GitHub, Vercel, Render, Docker
+- **Libraries**: Pandas, NumPy, Matplotlib
+
+## Selected Works
+
+- Budgetly is the featured project. The homepage also showcases Notes App (Scribe), Restaurant Booking System (SQLite), and Solar System 3D.
+- The [project archive](https://aliqyaan-mahimwala.vercel.app/projects) also includes Workspaces (WebRTC) and Particles to Dust.
+
+## Professional Experience
+
+- LearnLynk — Software Development Engineer Intern (Dec 2025 – May 2026)
+- Rayeva — Full-Stack Development Intern (Aug – Nov 2025)
+- Trip Value — Frontend Development Intern (Jan – Mar 2025)
 
 ## Education
 
