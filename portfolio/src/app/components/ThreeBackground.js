@@ -46,6 +46,7 @@ const ThreeBackground = () => {
     let animationId;
     let scene, camera, renderer, particlesMesh, particlesGeometry, particlesMaterial, starTexture;
     let lineMaterial, lineGeometry, lineMesh;
+    let coronaTexture, coronaMaterial;
     let raycaster, mousePlane, mouseTarget;
 
     let mouseX = 0;
@@ -59,10 +60,9 @@ const ThreeBackground = () => {
     let shockwaveOrigin;
     let shockwaveDir;
 
-    // Stillness tracking for static cursor black hole
+    // Stillness tracking for the eclipse
     let prevMouseX = 0;
     let prevMouseY = 0;
-    let stillnessTimer = 0;
     let hasMouseMoved = false;
     let stillnessStartTime = null;
 
@@ -163,6 +163,7 @@ const ThreeBackground = () => {
             const pixelRatio = window.devicePixelRatio ? Math.min(window.devicePixelRatio, 2) : 1;
             lineMaterial.opacity = 0.125 * pixelRatio;
           }
+          coronaMaterial?.color.set(isDark ? '#D8CFC4' : '#718296');
           if (renderer && scene && camera) {
             renderer.render(scene, camera);
           }
@@ -209,6 +210,41 @@ const ThreeBackground = () => {
         lineMesh = new THREE.LineSegments(lineGeometry, lineMaterial);
         particlesMesh.add(lineMesh); // Share local space with particles
 
+        // One camera-facing sprite keeps the glow circular and uses the existing render pass.
+        const coronaCanvas = document.createElement('canvas');
+        coronaCanvas.width = coronaCanvas.height = 128;
+        const coronaContext = coronaCanvas.getContext('2d');
+        const coronaGlow = coronaContext.createRadialGradient(64, 64, 0, 64, 64, 64);
+        coronaGlow.addColorStop(0.44, 'rgba(255, 255, 255, 0)');
+        coronaGlow.addColorStop(0.55, 'rgba(255, 255, 255, 0.12)');
+        coronaGlow.addColorStop(0.64, 'rgba(255, 255, 255, 0.86)');
+        coronaGlow.addColorStop(0.69, 'rgba(255, 255, 255, 0.24)');
+        coronaGlow.addColorStop(0.98, 'rgba(255, 255, 255, 0)');
+        coronaContext.fillStyle = coronaGlow;
+        coronaContext.fillRect(0, 0, 128, 128);
+
+        const shimmer = coronaContext.createConicGradient(0, 64, 64);
+        shimmer.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
+        shimmer.addColorStop(0.23, '#fff');
+        shimmer.addColorStop(0.52, 'rgba(255, 255, 255, 0.76)');
+        shimmer.addColorStop(0.75, '#fff');
+        shimmer.addColorStop(1, 'rgba(255, 255, 255, 0.65)');
+        coronaContext.globalCompositeOperation = 'destination-in';
+        coronaContext.fillStyle = shimmer;
+        coronaContext.fillRect(0, 0, 128, 128);
+
+        coronaTexture = new THREE.CanvasTexture(coronaCanvas);
+        coronaMaterial = new THREE.SpriteMaterial({
+          map: coronaTexture,
+          transparent: true,
+          depthWrite: false,
+          depthTest: false,
+          opacity: 0,
+        });
+        const corona = new THREE.Sprite(coronaMaterial);
+        corona.visible = false;
+        scene.add(corona);
+
         raycaster = new THREE.Raycaster();
         mousePlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
         mouseTarget = new THREE.Vector3();
@@ -224,8 +260,15 @@ const ThreeBackground = () => {
 
         let lastScrollY = window.scrollY;
         let scrollMomentum = 0;
+        let eclipseStartedAt = null;
+        let eclipseReleasedAt = null;
+        let releaseStrength = 0;
+        let releaseDuration = 950;
+        const coronaRotationInverse = new THREE.Matrix3();
+        const coronaForce = new THREE.Vector3();
+        const coronaLocalCenter = new THREE.Vector3();
 
-        const animate = () => {
+        const animate = (now = performance.now()) => {
           animationId = requestAnimationFrame(animate);
 
           if (particlesMesh) {
@@ -252,15 +295,6 @@ const ThreeBackground = () => {
             raycaster.setFromCamera(mouseVec, camera);
             raycaster.ray.intersectPlane(mousePlane, mouseTarget);
             
-            // Convert target to local space of particlesMesh
-            particlesMesh.worldToLocal(mouseTarget);
-
-            // Compute mouse velocity for the Kinetic Flare
-            const mdx = mouseTarget.x - lastMouseWorldTarget.x;
-            const mdy = mouseTarget.y - lastMouseWorldTarget.y;
-            const mdz = mouseTarget.z - lastMouseWorldTarget.z;
-            const mouseSpeedSq = mdx*mdx + mdy*mdy + mdz*mdz;
-            
             // Screen space stillness tracking
             const screenDeltaX = mouseX - prevMouseX;
             const screenDeltaY = mouseY - prevMouseY;
@@ -271,20 +305,69 @@ const ThreeBackground = () => {
             const isIntroActive = Boolean(document.querySelector('[role="status"]'));
             const isMouseMotionless = hasMouseMoved && !isIntroActive && screenSpeedSq < 0.00002 && !isMouseDown;
 
-            if (isMouseMotionless) {
-              if (stillnessStartTime === null) {
-                stillnessStartTime = performance.now();
-              }
-              const motionlessElapsedMs = performance.now() - stillnessStartTime;
-              if (motionlessElapsedMs >= 5000) {
-                stillnessTimer = Math.max(301, stillnessTimer + 1);
-              } else {
-                stillnessTimer = Math.floor((motionlessElapsedMs / 5000) * 300);
-              }
+            const isTyping = document.activeElement?.matches('input, textarea');
+            const hoveredElement = (isMouseMotionless || eclipseStartedAt !== null) && !isTyping
+              ? document.elementFromPoint(
+                (mouseX + 1) * window.innerWidth / 2,
+                (1 - mouseY) * window.innerHeight / 2
+              )
+              : null;
+
+            const isOverControl = hoveredElement?.closest('form, input, textarea, button, a');
+            if (isMouseMotionless && hoveredElement && !isOverControl) {
+              stillnessStartTime ??= now;
             } else {
               stillnessStartTime = null;
-              stillnessTimer = 0;
             }
+
+            const isStaticEclipse = stillnessStartTime !== null && now - stillnessStartTime >= 5000;
+            if (isStaticEclipse) {
+              if (eclipseStartedAt === null) {
+                eclipseStartedAt = now;
+                eclipseReleasedAt = null;
+                unlockEggRef.current('black_hole');
+              }
+              corona.position.copy(mouseTarget);
+            } else if (eclipseStartedAt !== null) {
+              releaseStrength = Math.min((now - eclipseStartedAt) / 700, 1);
+              releaseDuration = isTyping || isOverControl ? 260 : 950;
+              eclipseReleasedAt = now;
+              eclipseStartedAt = null;
+            }
+
+            const coronaRamp = isStaticEclipse ? Math.min((now - eclipseStartedAt) / 700, 1) : 0;
+            const releaseFade = eclipseReleasedAt === null
+              ? 0
+              : releaseStrength * Math.max(0, 1 - (now - eclipseReleasedAt) / releaseDuration) ** 2;
+            const isDark = darkModeRef.current;
+            const coronaStrength = coronaRamp * (isDark ? 0.85 : 0.65);
+            const pulse = Math.sin(now / 950);
+            const ringRadius = 1.35 + 0.025 * pulse;
+            const outerRadius = ringRadius + 0.9;
+            const outerRadiusSq = outerRadius * outerRadius;
+            const coronaDepth = 1.8;
+            const coronaBounds = Math.hypot(outerRadius, coronaDepth);
+            const coronaVisibility = coronaRamp + releaseFade;
+            corona.visible = coronaVisibility > 0;
+            if (corona.visible) {
+              const expansion = isStaticEclipse ? 0 : 0.08 * (releaseStrength - releaseFade);
+              corona.scale.setScalar((ringRadius + expansion) * 2 / 0.64);
+              coronaMaterial.opacity = coronaVisibility * (isDark ? 0.68 : 0.27) * (1 + pulse * 0.08);
+              coronaMaterial.rotation = now * 0.00012;
+            }
+
+            particlesMesh.worldToLocal(mouseTarget);
+            const world = particlesMesh.matrixWorld.elements;
+            if (corona.visible) {
+              coronaRotationInverse.setFromMatrix4(particlesMesh.matrixWorld).transpose();
+              coronaLocalCenter.copy(corona.position).applyMatrix3(coronaRotationInverse);
+            }
+
+            // Compute mouse velocity for the Kinetic Flare
+            const mdx = mouseTarget.x - lastMouseWorldTarget.x;
+            const mdy = mouseTarget.y - lastMouseWorldTarget.y;
+            const mdz = mouseTarget.z - lastMouseWorldTarget.z;
+            const mouseSpeedSq = mdx*mdx + mdy*mdy + mdz*mdz;
 
             // Check for a rapid flick / slash (Increased threshold so it's much less sensitive)
             if (mouseSpeedSq > 0.4 && !isMouseDown) { 
@@ -305,7 +388,7 @@ const ThreeBackground = () => {
 
             // Only trigger black hole/white hole if they hold for at least 0.5 seconds (30 frames)
             if (isMouseDown && holdTimer > 30) {
-              if (holdTimer === 31) unlockEgg('black_hole');
+              if (holdTimer === 31) unlockEggRef.current('black_hole');
               
               for (let i = 0; i < 12000; i++) {
                 const i3 = i * 3;
@@ -397,12 +480,6 @@ const ThreeBackground = () => {
                 shockwaveStrength *= 0.85; // Faster decay for the slicing force, so it's a sharp burst
               }
 
-              const isStaticEclipse = stillnessTimer > 300;
-              const coronaRamp = isStaticEclipse ? Math.min((stillnessTimer - 300) / 40, 1.0) : 0;
-              const ringBreathe = Math.sin(stillnessTimer * 0.04) * 0.04;
-              const ringRadius = 1.35 + ringBreathe;
-              const outerRadius = ringRadius + 0.9;
-
               for (let i = 0; i < 12000; i++) {
                 const i3 = i * 3;
                 
@@ -414,129 +491,103 @@ const ThreeBackground = () => {
                 const py = positions[i3+1];
                 const pz = positions[i3+2];
 
-                if (isStaticEclipse) {
-                  // === THE ECLIPSE CORONA / EINSTEIN RING ===
-                  const dx = px - mouseTarget.x;
-                  const dy = py - mouseTarget.y;
-                  const dz = pz - mouseTarget.z;
-                  const distXY = Math.sqrt(dx * dx + dy * dy);
+                if (corona.visible &&
+                    Math.abs(px - coronaLocalCenter.x) < coronaBounds &&
+                    Math.abs(py - coronaLocalCenter.y) < coronaBounds &&
+                    Math.abs(pz - coronaLocalCenter.z) < coronaBounds) {
+                  // Bend particles in the camera plane, independent of the rotating starfield.
+                  const dx = world[0] * px + world[4] * py + world[8] * pz - corona.position.x;
+                  const dy = world[1] * px + world[5] * py + world[9] * pz - corona.position.y;
+                  const dz = world[2] * px + world[6] * py + world[10] * pz;
+                  const distanceSq = dx * dx + dy * dy;
 
-                  if (distXY < outerRadius) {
-                    const normX = dx / (distXY + 0.0001);
-                    const normY = dy / (distXY + 0.0001);
+                  if (distanceSq < outerRadiusSq && Math.abs(dz) < coronaDepth) {
+                    const distance = Math.sqrt(distanceSq);
+                    const nx = dx / (distance + 0.0001);
+                    const ny = dy / (distance + 0.0001);
+                    const rimDistance = Math.abs(distance - ringRadius);
 
-                    if (distXY < ringRadius) {
-                      // 1. Deep Void: smoothly push stars outward to form the corona rim
-                      const pushDist = ringRadius - distXY;
-                      const pushForce = (pushDist / ringRadius) * 0.08 * coronaRamp;
-                      velocities[i3] += normX * pushForce;
-                      velocities[i3+1] += normY * pushForce;
-                    } else {
-                      // 2. Gravitational Lensing: pull nearby outer stars inward to concentrate the ring
-                      const pullDist = outerRadius - distXY;
-                      const pullForce = (pullDist / 0.9) * 0.045 * coronaRamp;
-                      velocities[i3] -= normX * pullForce;
-                      velocities[i3+1] -= normY * pullForce;
-                    }
+                    if (isStaticEclipse) {
+                      const radial = (ringRadius - distance) * coronaStrength * (distance < ringRadius ? 0.048 : 0.03);
+                      const orbit = 0.003 * coronaStrength;
+                      coronaForce.set(nx * radial - ny * orbit, ny * radial + nx * orbit, -dz * 0.045 * coronaStrength);
+                      coronaForce.applyMatrix3(coronaRotationInverse);
 
-                    // 3. Gentle orbital slip along the ring perimeter (liquid starlight)
-                    if (Math.abs(distXY - ringRadius) < 0.28) {
-                      const tangentX = -normY * 0.008 * coronaRamp;
-                      const tangentY = normX * 0.008 * coronaRamp;
-                      velocities[i3] += tangentX;
-                      velocities[i3+1] += tangentY;
+                      const homeSpring = 0.003 * (1 - coronaStrength);
+                      velocities[i3] = (velocities[i3] + coronaForce.x + (ox - px) * homeSpring) * 0.89;
+                      velocities[i3+1] = (velocities[i3+1] + coronaForce.y + (oy - py) * homeSpring) * 0.89;
+                      velocities[i3+2] = (velocities[i3+2] + coronaForce.z + (oz - pz) * homeSpring) * 0.89;
 
-                      // Flatten onto view plane for crisp ring definition
-                      velocities[i3+2] -= dz * 0.06 * coronaRamp;
-                      
-                      // Ring stabilizer damping
-                      velocities[i3] *= 0.86;
-                      velocities[i3+1] *= 0.86;
-                      velocities[i3+2] *= 0.86;
-                    } else {
-                      velocities[i3] *= 0.92;
-                      velocities[i3+1] *= 0.92;
-                      velocities[i3+2] *= 0.92;
-                    }
-
-                    positions[i3] += velocities[i3];
-                    positions[i3+1] += velocities[i3+1];
-                    positions[i3+2] += velocities[i3+2];
-
-                    needsUpdate = true;
-                  } else {
-                    // Outside the corona: maintain soft home spring
-                    const h_dx = ox - px;
-                    const h_dy = oy - py;
-                    const h_dz = oz - pz;
-                    if (Math.abs(h_dx) > 0.01 || Math.abs(h_dy) > 0.01 || Math.abs(h_dz) > 0.01) {
-                      velocities[i3] += h_dx * 0.003;
-                      velocities[i3+1] += h_dy * 0.003;
-                      velocities[i3+2] += h_dz * 0.003;
-                      velocities[i3] *= 0.82;
-                      velocities[i3+1] *= 0.82;
-                      velocities[i3+2] *= 0.82;
                       positions[i3] += velocities[i3];
                       positions[i3+1] += velocities[i3+1];
                       positions[i3+2] += velocities[i3+2];
                       needsUpdate = true;
+                      continue;
                     }
+
+                    // A fading outward impulse disperses the rim before the home spring settles it.
+                    const scatter = Math.max(0, 1 - rimDistance / 0.75) * releaseFade * 0.014;
+                    coronaForce.set((nx - 0.28 * ny) * scatter, (ny + 0.28 * nx) * scatter, oz * scatter * 0.2);
+                    coronaForce.applyMatrix3(coronaRotationInverse);
+                    velocities[i3] += coronaForce.x;
+                    velocities[i3+1] += coronaForce.y;
+                    velocities[i3+2] += coronaForce.z;
                   }
+                }
+
+                // 1. Kinetic Vacuum Wake (pulling particles inward from rapid mouse flick)
+                if (!isStaticEclipse && shockwaveStrength > 0.05) {
+                  const s_dx = px - shockwaveOrigin.x;
+                  const s_dy = py - shockwaveOrigin.y;
+                  const s_dz = pz - shockwaveOrigin.z;
+                  const s_distSq = s_dx*s_dx + s_dy*s_dy + s_dz*s_dz;
+
+                  if (s_distSq > 0.01 && s_distSq < 4.0) {
+                    const s_dist = Math.sqrt(s_distSq);
+                    const normX = s_dx / s_dist;
+                    const normY = s_dy / s_dist;
+                    const normZ = s_dz / s_dist;
+
+                    const vacuum = (4.0 - s_distSq) * shockwaveStrength * 0.15;
+                    const swirlX = (normY * shockwaveDir.z - normZ * shockwaveDir.y);
+                    const swirlY = (normZ * shockwaveDir.x - normX * shockwaveDir.z);
+                    const swirlZ = (normX * shockwaveDir.y - normY * shockwaveDir.x);
+                    const swirlForce = vacuum * 1.5;
+
+                    velocities[i3] += -normX * vacuum + swirlX * swirlForce;
+                    velocities[i3+1] += -normY * vacuum + swirlY * swirlForce;
+                    velocities[i3+2] += -normZ * vacuum + swirlZ * swirlForce;
+                  }
+                }
+
+                // 2. Spring Restore Force (smoothly floats particles back to original position)
+                const dx = ox - px;
+                const dy = oy - py;
+                const dz = oz - pz;
+
+                if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01 || Math.abs(dz) > 0.01 ||
+                    Math.abs(velocities[i3]) > 0.01 || Math.abs(velocities[i3+1]) > 0.01 || shockwaveStrength > 0.05) {
+
+                  velocities[i3] += dx * 0.003;
+                  velocities[i3+1] += dy * 0.003;
+                  velocities[i3+2] += dz * 0.003;
+
+                  velocities[i3] *= 0.82;
+                  velocities[i3+1] *= 0.82;
+                  velocities[i3+2] *= 0.82;
+
+                  positions[i3] += velocities[i3];
+                  positions[i3+1] += velocities[i3+1];
+                  positions[i3+2] += velocities[i3+2];
+
+                  needsUpdate = true;
                 } else {
-                  // 1. Kinetic Vacuum Wake (pulling particles inward from rapid mouse flick)
-                  if (shockwaveStrength > 0.05) {
-                    const s_dx = px - shockwaveOrigin.x;
-                    const s_dy = py - shockwaveOrigin.y;
-                    const s_dz = pz - shockwaveOrigin.z;
-                    const s_distSq = s_dx*s_dx + s_dy*s_dy + s_dz*s_dz;
-                    
-                    if (s_distSq > 0.01 && s_distSq < 4.0) {
-                      const s_dist = Math.sqrt(s_distSq);
-                      const normX = s_dx / s_dist;
-                      const normY = s_dy / s_dist;
-                      const normZ = s_dz / s_dist;
-                      
-                      const vacuum = (4.0 - s_distSq) * shockwaveStrength * 0.15;
-                      const swirlX = (normY * shockwaveDir.z - normZ * shockwaveDir.y);
-                      const swirlY = (normZ * shockwaveDir.x - normX * shockwaveDir.z);
-                      const swirlZ = (normX * shockwaveDir.y - normY * shockwaveDir.x);
-                      const swirlForce = vacuum * 1.5;
-
-                      velocities[i3] += -normX * vacuum + swirlX * swirlForce;
-                      velocities[i3+1] += -normY * vacuum + swirlY * swirlForce;
-                      velocities[i3+2] += -normZ * vacuum + swirlZ * swirlForce;
-                    }
-                  }
-
-                  // 2. Spring Restore Force (smoothly floats particles back to original position)
-                  const dx = ox - px;
-                  const dy = oy - py;
-                  const dz = oz - pz;
-                  
-                  if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01 || Math.abs(dz) > 0.01 || 
-                      Math.abs(velocities[i3]) > 0.01 || Math.abs(velocities[i3+1]) > 0.01 || shockwaveStrength > 0.05) {
-                    
-                    velocities[i3] += dx * 0.003;
-                    velocities[i3+1] += dy * 0.003;
-                    velocities[i3+2] += dz * 0.003;
-                    
-                    velocities[i3] *= 0.82; 
-                    velocities[i3+1] *= 0.82;
-                    velocities[i3+2] *= 0.82;
-                    
-                    positions[i3] += velocities[i3];
-                    positions[i3+1] += velocities[i3+1];
-                    positions[i3+2] += velocities[i3+2];
-                    
-                    needsUpdate = true;
-                  } else {
-                    positions[i3] = ox;
-                    positions[i3+1] = oy;
-                    positions[i3+2] = oz;
-                    velocities[i3] = 0;
-                    velocities[i3+1] = 0;
-                    velocities[i3+2] = 0;
-                  }
+                  positions[i3] = ox;
+                  positions[i3+1] = oy;
+                  positions[i3+2] = oz;
+                  velocities[i3] = 0;
+                  velocities[i3+1] = 0;
+                  velocities[i3+2] = 0;
                 }
               }
             }
@@ -546,11 +597,13 @@ const ThreeBackground = () => {
             }
 
             const activeIndices = [];
-            const activeRadius = (stillnessTimer > 300 ? 1.65 : 1.2);
-            const radiusSq = hasMouseMoved ? activeRadius * activeRadius : -1;
+            const activeRadius = 1.2 + 0.45 * coronaStrength;
+            lineMaterial.opacity = 0.125 * renderer.getPixelRatio() * (1 - coronaVisibility);
+            const showConstellations = hasMouseMoved && lineMaterial.opacity > 0.003;
+            const radiusSq = activeRadius * activeRadius;
 
             // 1. Find particles near mouse
-            for (let i = 0; i < 12000; i++) {
+            for (let i = 0; showConstellations && i < 12000; i++) {
               const px = positions[i * 3];
               const py = positions[i * 3 + 1];
               const pz = positions[i * 3 + 2];
@@ -636,6 +689,8 @@ const ThreeBackground = () => {
       if (particlesGeometry) particlesGeometry.dispose();
       if (particlesMaterial) particlesMaterial.dispose();
       if (starTexture) starTexture.dispose();
+      if (coronaTexture) coronaTexture.dispose();
+      if (coronaMaterial) coronaMaterial.dispose();
       if (lineGeometry) lineGeometry.dispose();
       if (lineMaterial) lineMaterial.dispose();
       if (renderer) {
