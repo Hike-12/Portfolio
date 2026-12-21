@@ -210,10 +210,10 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
     <section
       id="projects"
       ref={sectionRef}
-      className="py-14 sm:py-16 px-4 sm:px-6 md:px-8"
+      className="py-14 sm:py-16"
       aria-label="Projects"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -221,8 +221,8 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
           variants={staggerContainer}
           className="flex flex-col gap-10 sm:gap-12"
         >
-          <div className="text-center">
-            <motion.div variants={fadeInUp} className="max-w-2xl mx-auto">
+          <div>
+            <motion.div variants={fadeInUp} className="max-w-2xl">
               <motion.h2
                 className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 tracking-tight"
                 style={{ paddingBottom: '0.1em' }}
@@ -237,7 +237,7 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
                   Works
                 </span>
               </motion.h2>
-              <p className="text-base sm:text-lg opacity-80 leading-relaxed max-w-xl font-medium mx-auto text-balance">
+              <p className="text-base sm:text-lg opacity-80 leading-relaxed max-w-xl font-medium text-balance">
                 A collection of recent projects exploring web technologies, 3D experiences, and real-time collaboration.
               </p>
             </motion.div>

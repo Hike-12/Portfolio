@@ -133,7 +133,7 @@ const Navbar = ({ onShowPdfModal }) => {
           borderBottom: darkMode ? undefined : '1px solid transparent',
         }}
       >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full py-3 sm:py-4">
         <div className="flex justify-between items-center">
           <motion.button
             type="button"

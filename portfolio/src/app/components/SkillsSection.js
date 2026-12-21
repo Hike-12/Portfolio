@@ -74,10 +74,10 @@ const SkillsSection = ({ sectionRef }) => {
     <section
       id="skills"
       ref={sectionRef}
-      className="py-14 sm:py-16 px-3 sm:px-6"
+      className="py-14 sm:py-16"
       aria-label="Technical skills"
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -86,7 +86,7 @@ const SkillsSection = ({ sectionRef }) => {
         >
           <motion.h2
             variants={fadeInUp}
-            className="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-16 tracking-tight"
+            className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16 tracking-tight"
             style={{ paddingBottom: '0.2em' }}
           >
             Technical{" "}

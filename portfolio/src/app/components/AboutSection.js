@@ -93,10 +93,10 @@ const AboutSection = ({ sectionRef }) => {
     <section
       id="about"
       ref={sectionRef}
-      className="scroll-mt-20 px-3 pt-20 pb-14 sm:px-6 sm:pt-24 sm:pb-16"
+      className="scroll-mt-20 pt-20 pb-14 sm:pt-24 sm:pb-16"
       aria-label="About me"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -105,7 +105,7 @@ const AboutSection = ({ sectionRef }) => {
         >
           <motion.h2
             variants={fadeInUp}
-            className="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-16"
+            className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16"
           >
             About{" "}
             <span

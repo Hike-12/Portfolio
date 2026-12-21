@@ -58,10 +58,10 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
     <section
       id="home"
       ref={sectionRef}
-      className="min-h-screen flex items-center justify-center px-3 sm:px-6 pt-24"
+      className="min-h-screen flex items-center justify-center pt-24"
       aria-label="Introduction"
     >
-      <div className="max-w-3xl sm:max-w-5xl mx-auto w-full">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -69,9 +69,9 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
           className="space-y-8 sm:space-y-12"
         >
           {/* Responsive Layout Container */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-center md:gap-14">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between md:gap-14">
             {/* Text Content */}
-            <div className="min-w-0 text-center md:text-left">
+            <div className="min-w-0 text-left">
               <motion.h1
                 variants={fadeInUp}
                 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-0 tracking-tight"
@@ -140,7 +140,7 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
 
               <motion.div
                 variants={fadeInUp}
-                className="flex flex-wrap justify-center md:justify-start gap-4 sm:gap-6"
+                className="flex flex-wrap gap-4 sm:gap-6"
               >
                 <motion.button
                   onClick={() => scrollToSection('contact')}

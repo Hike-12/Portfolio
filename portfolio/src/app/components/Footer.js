@@ -20,10 +20,10 @@ const Footer = () => {
 
   return (
     <footer
-      className={`py-8 sm:py-10 px-3 sm:px-6 border-t ${darkMode ? 'border-white/10' : 'border-black/10'}`}
+      className={`py-8 sm:py-10 border-t ${darkMode ? 'border-white/10' : 'border-black/10'}`}
     >
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="mb-2 flex flex-wrap items-center justify-center gap-3 md:mb-0">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="mb-2 flex flex-wrap items-center gap-3 md:mb-0">
           <motion.svg
             role="img"
             aria-label="Aliqyaan"
@@ -119,7 +119,7 @@ const Footer = () => {
       </div>
 
       {/* Quote at the very bottom */}
-      <div className="mt-12 sm:mt-16 text-center">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full mt-12 sm:mt-16 text-center">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

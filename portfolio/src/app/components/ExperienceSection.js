@@ -106,11 +106,11 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
     <section
       id="experience"
       ref={sectionRef}
-      className="px-3 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-18"
+      className="pb-14 pt-16 sm:pb-16 sm:pt-18"
       aria-label="Professional experience and achievements"
     >
       <motion.div
-        className="mx-auto max-w-4xl"
+        className="max-w-6xl mx-auto px-6 md:px-10 w-full"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
@@ -118,7 +118,7 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
       >
         <motion.h2
           variants={fadeInUp}
-          className="mb-4 text-center text-3xl font-bold tracking-tight sm:mb-8 sm:text-4xl"
+          className="mb-4 text-3xl font-bold tracking-tight sm:mb-8 sm:text-4xl"
         >
           Professional{' '}
           <span style={{ color: currentTheme.primary }}>Experience</span>
@@ -139,7 +139,7 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
         ))}
 
         <motion.div variants={fadeInUp} className="pt-20">
-          <h3 id="achievements" className="scroll-mt-24 text-center text-2xl font-bold tracking-tight sm:text-3xl">
+          <h3 id="achievements" className="scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl">
             Achievements
           </h3>
           {achievements.map(achievement => (

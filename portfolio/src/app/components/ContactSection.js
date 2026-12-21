@@ -131,7 +131,7 @@ const ContactSection = ({ sectionRef }) => {
     <section
       id="contact"
       ref={sectionRef}
-      className="px-3 py-14 sm:px-6 sm:py-16"
+      className="py-14 sm:py-16"
       aria-label="Contact information and form"
     >
       <motion.div
@@ -139,7 +139,7 @@ const ContactSection = ({ sectionRef }) => {
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
         variants={staggerContainer}
-        className="mx-auto max-w-4xl text-center"
+        className="max-w-6xl mx-auto px-6 md:px-10 w-full"
       >
         <motion.h2 variants={fadeInUp} className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
           Let&apos;s{' '}
@@ -152,10 +152,10 @@ const ContactSection = ({ sectionRef }) => {
 
         <motion.div
           variants={fadeInUp}
-          className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm"
+          className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm"
           style={{ color: currentTheme.primary }}
         >
-          <EmailCopyButton currentTheme={currentTheme} />
+          <EmailCopyButton currentTheme={currentTheme} justify="start" />
           <a
             href="https://instagram.com/aliqyaan_12"
             target="_blank"
@@ -177,7 +177,7 @@ const ContactSection = ({ sectionRef }) => {
         <motion.form
           variants={fadeInUp}
           onSubmit={handleSubmit}
-          className="mx-auto mt-7 max-w-lg space-y-6 text-left"
+          className="mt-7 max-w-xl space-y-6 text-left"
           style={{ '--contact-focus': currentTheme.primary, '--focus-ring-color': 'transparent' }}
         >
           <div hidden aria-hidden="true">
