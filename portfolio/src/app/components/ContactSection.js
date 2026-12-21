@@ -6,24 +6,7 @@ import { toast } from 'react-toastify';
 import { useTheme } from './ThemeContext';
 import EmailCopyButton from './EmailCopyButton';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 60 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-  }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+import { sectionReveal } from './sectionReveal';
 
 const ContactSection = ({ sectionRef }) => {
   const { darkMode, currentTheme } = useTheme();
@@ -135,23 +118,19 @@ const ContactSection = ({ sectionRef }) => {
       aria-label="Contact information and form"
     >
       <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={staggerContainer}
+        {...sectionReveal}
         className="max-w-6xl mx-auto px-6 md:px-10 w-full"
       >
-        <motion.h2 variants={fadeInUp} className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
           {"Let's "}
           <span style={{ color: currentTheme.primary }}>Connect</span>
-        </motion.h2>
+        </h2>
 
-        <motion.p variants={fadeInUp} className="text-base leading-relaxed opacity-80 sm:text-lg">
+        <p className="text-base leading-relaxed opacity-80 sm:text-lg">
           Open to collaborations, internships, or a quick chat.
-        </motion.p>
+        </p>
 
-        <motion.div
-          variants={fadeInUp}
+        <div
           className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm"
           style={{ color: currentTheme.primary }}
         >
@@ -172,10 +151,9 @@ const ContactSection = ({ sectionRef }) => {
           >
             LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-        </motion.div>
+        </div>
 
-        <motion.form
-          variants={fadeInUp}
+        <form
           onSubmit={handleSubmit}
           className="mt-7 max-w-xl space-y-6 text-left"
           style={{ '--contact-focus': currentTheme.primary, '--focus-ring-color': 'transparent' }}
@@ -253,7 +231,7 @@ const ContactSection = ({ sectionRef }) => {
           >
             {isSubmitting ? 'Sending...' : 'Send Message'}
           </motion.button>
-        </motion.form>
+        </form>
       </motion.div>
     </section>
   );

@@ -6,24 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from './ThemeContext';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-  }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15
-    }
-  }
-};
+import { sectionReveal } from './sectionReveal';
 
 const projects = {
   restaurant: {
@@ -46,7 +29,7 @@ const projects = {
   },
   solarSystem: {
     title: 'Solar System 3D',
-    description: 'Interactive 3D solar system with realistic textures and orbital mechanics. A beautiful educational tool.',
+    description: 'Explore a realistic 3D solar system with orbital mechanics.',
     tech: ['Three.js', 'WebGL', 'JavaScript'],
     link: 'https://solar-system-mu-amber.vercel.app/',
     github: 'https://github.com/Hike-12/SolarSystem',
@@ -105,8 +88,7 @@ const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
   const hairline = darkMode === undefined ? 'border-current/10' : darkMode ? 'border-white/10' : 'border-black/10';
 
   return (
-    <motion.article
-      variants={fadeInUp}
+    <article
       className={`group min-w-0 ${featured ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12' : 'flex h-full flex-col'}`}
     >
       <div className={`relative aspect-video w-full overflow-hidden rounded-xl border ${hairline} ${featured ? 'lg:col-span-7' : ''}`}>
@@ -174,7 +156,7 @@ const ProjectCard = ({ project, darkMode, featured = false, onImageClick }) => {
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 };
 
@@ -215,15 +197,12 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-          variants={staggerContainer}
+          {...sectionReveal}
           className="flex flex-col gap-10 sm:gap-12"
         >
           <div>
-            <motion.div variants={fadeInUp} className="max-w-2xl">
-              <motion.h2
+            <div className="max-w-2xl">
+              <h2
                 className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 tracking-tight"
                 style={{ paddingBottom: '0.1em' }}
               >
@@ -236,20 +215,20 @@ const ProjectsSection = ({ sectionRef, onImageClick }) => {
                 >
                   Works
                 </span>
-              </motion.h2>
+              </h2>
               <p className="text-base sm:text-lg opacity-80 leading-relaxed max-w-xl font-medium text-balance">
                 A collection of recent projects exploring web technologies, 3D experiences, and real-time collaboration.
               </p>
-            </motion.div>
+            </div>
           </div>
 
           <ProjectCard project={projects.budgetly} darkMode={darkMode} onImageClick={onImageClick} featured />
           <ProjectGrid items={selectedProjects} darkMode={darkMode} onImageClick={onImageClick} />
-          <motion.div variants={fadeInUp} className="text-center">
+          <div className="text-center">
             <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100">
               View all projects <ArrowRight size={16} aria-hidden="true" />
             </Link>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

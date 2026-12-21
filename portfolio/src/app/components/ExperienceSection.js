@@ -4,24 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 60 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-  }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+import { sectionReveal } from './sectionReveal';
 
 const experience = [
   {
@@ -32,9 +15,7 @@ const experience = [
     bullets: [
       'Shipped 10+ production features across admin, lead, and student-facing platforms.',
       'Improved API and database performance by optimizing queries and refactoring backend code.',
-      'Built multi-tenant workflows with role-based permissions and audit logging.',
-      'Automated document processing and operational workflows through backend integrations.',
-      'Resolved production bugs across frontend and backend systems.'
+      'Built multi-tenant workflows with role-based permissions and audit logging.'
     ]
   },
   {
@@ -44,9 +25,7 @@ const experience = [
     image: '/Rayeva.png',
     bullets: [
       'Shipped catalog, checkout, and onboarding with React, Node.js, and PostgreSQL.',
-      'Built seller dashboards that helped onboard 10+ sustainable brands.',
       'Developed AI-powered onboarding tools that reduced setup time by about 30%.',
-      'Integrated APIs for order management and sustainability tracking.',
       'Launched impact reporting for 100+ purchases.'
     ]
   },
@@ -58,8 +37,7 @@ const experience = [
     bullets: [
       'Built responsive, interactive frontend features in React.',
       'Contributed to API integrations and server-side logic with Node.js and Express.',
-      'Debugged, tested, and optimized frontend and backend components with the team.',
-      'Gained hands-on experience with Git and REST API design.'
+      'Debugged, tested, and optimized frontend and backend components with the team.'
     ]
   }
 ];
@@ -99,7 +77,7 @@ const EvidenceButton = ({ label, title, onClick }) => (
 
 const ExperienceSection = ({ sectionRef, onImageClick }) => {
   const { currentTheme, darkMode } = useTheme();
-  const rowClass = `flex flex-col gap-3 border-b py-8 md:flex-row md:items-baseline md:gap-6 ${darkMode ? 'border-white/10' : 'border-black/10'}`;
+  const rowClass = `flex flex-col gap-3 border-b py-6 md:flex-row md:items-baseline md:gap-6 ${darkMode ? 'border-white/10' : 'border-black/10'}`;
   const dateClass = 'shrink-0 whitespace-nowrap text-sm tabular-nums opacity-75 md:w-44';
 
   return (
@@ -111,21 +89,17 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
     >
       <motion.div
         className="max-w-6xl mx-auto px-6 md:px-10 w-full"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={staggerContainer}
+        {...sectionReveal}
       >
-        <motion.h2
-          variants={fadeInUp}
+        <h2
           className="mb-4 text-3xl font-bold tracking-tight sm:mb-8 sm:text-4xl"
         >
           {'Professional '}
           <span style={{ color: currentTheme.primary }}>Experience</span>
-        </motion.h2>
+        </h2>
 
         {experience.map(exp => (
-          <motion.article key={exp.company} variants={fadeInUp} className={rowClass}>
+          <article key={exp.company} className={rowClass}>
             <p className={dateClass}>{exp.date}</p>
             <div className="min-w-0">
               <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{exp.title}</h3>
@@ -135,10 +109,10 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
               </ul>
               <EvidenceButton label="View certificate" title={exp.company} onClick={() => onImageClick(exp.image)} />
             </div>
-          </motion.article>
+          </article>
         ))}
 
-        <motion.div variants={fadeInUp} className="pt-20">
+        <div className="pt-20">
           <h3 id="achievements" className="scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl">
             Achievements
           </h3>
@@ -152,7 +126,7 @@ const ExperienceSection = ({ sectionRef, onImageClick }) => {
               </div>
             </article>
           ))}
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );

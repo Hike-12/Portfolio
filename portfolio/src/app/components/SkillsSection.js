@@ -12,24 +12,7 @@ import {
 import { MdVrpano } from 'react-icons/md';
 import { useTheme } from './ThemeContext';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 60 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-  }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+import { sectionReveal } from './sectionReveal';
 
 const skills = [
   { name: 'JavaScript', category: 'Language', icon: <SiJavascript className="text-[#F7DF1E]" size={22} /> },
@@ -67,6 +50,8 @@ const categoryLabels = {
   Library: 'Libraries',
 };
 
+const thinStrokeSkills = new Set(['React', 'Three.js', 'WebGL', 'MySQL']);
+
 const SkillsSection = ({ sectionRef }) => {
   const { darkMode, currentTheme } = useTheme();
 
@@ -79,13 +64,9 @@ const SkillsSection = ({ sectionRef }) => {
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={staggerContainer}
+          {...sectionReveal}
         >
-          <motion.h2
-            variants={fadeInUp}
+          <h2
             className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16 tracking-tight"
             style={{ paddingBottom: '0.2em' }}
           >
@@ -98,12 +79,11 @@ const SkillsSection = ({ sectionRef }) => {
             >
               Skills
             </span>
-          </motion.h2>
+          </h2>
 
           {Object.entries(categoryLabels).map(([category, label]) => (
-            <motion.div
+            <div
               key={category}
-              variants={fadeInUp}
               className={`flex flex-col gap-4 border-b py-5 md:flex-row md:items-baseline md:gap-6 ${darkMode ? 'border-white/10' : 'border-black/10'}`}
             >
               <h3 className="shrink-0 text-lg font-semibold md:w-52">{label}</h3>
@@ -115,7 +95,7 @@ const SkillsSection = ({ sectionRef }) => {
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex size-7 shrink-0 items-center justify-center opacity-70 grayscale brightness-0 group-hover:opacity-100 group-hover:filter-none motion-safe:transition-[filter,opacity] motion-safe:duration-200 ${darkMode ? 'invert' : ''}`}
+                      className={`flex size-7 shrink-0 items-center justify-center grayscale brightness-0 group-hover:opacity-100 group-hover:filter-none motion-safe:transition-[filter,opacity] motion-safe:duration-200 ${darkMode ? 'invert' : ''} ${!darkMode && thinStrokeSkills.has(skill.name) ? 'opacity-85' : 'opacity-70'}`}
                     >
                       {skill.icon}
                     </span>
@@ -123,7 +103,7 @@ const SkillsSection = ({ sectionRef }) => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </motion.div>
       </div>

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, Instagram, Github, Linkedin } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 import { introSignature } from './introSignature';
+import { sectionReveal } from './sectionReveal';
 
 const Footer = () => {
   const { darkMode, currentTheme } = useTheme();
@@ -121,10 +122,7 @@ const Footer = () => {
       {/* Quote at the very bottom */}
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full mt-12 sm:mt-16 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          viewport={{ once: true }}
+          {...sectionReveal}
           className="relative inline-block px-4"
         >
           <p 

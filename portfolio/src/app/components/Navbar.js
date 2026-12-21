@@ -26,6 +26,7 @@ const Navbar = ({ onShowPdfModal }) => {
   const { darkMode, currentTheme, toggleTheme, isMounted } = useTheme();
   const { unlockEgg } = useEasterEggs();
   const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
   
@@ -63,6 +64,7 @@ const Navbar = ({ onShowPdfModal }) => {
       if (frame !== null) return;
       frame = requestAnimationFrame(() => {
         frame = null;
+        setIsScrolled(window.scrollY > 24);
         const readingLine = (headerRef.current?.offsetHeight ?? 80) + 16;
         const section = sections.find(item =>
           item.getBoundingClientRect().top <= readingLine ||
@@ -127,11 +129,7 @@ const Navbar = ({ onShowPdfModal }) => {
         variants={navVariants}
         initial="hidden"
         animate="visible"
-        className="fixed top-0 left-0 right-0 z-50"
-        style={{
-          background: `linear-gradient(${currentTheme.background} 55%, transparent)`,
-          borderBottom: darkMode ? undefined : '1px solid transparent',
-        }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter] duration-200 ease-out motion-reduce:transition-none ${isScrolled ? `backdrop-blur-md ${darkMode ? 'bg-[#030303]/75' : 'bg-[#F1EFEC]/80'}` : 'bg-transparent'}`}
       >
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full py-3 sm:py-4">
         <div className="flex justify-between items-center">

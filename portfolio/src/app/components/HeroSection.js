@@ -58,7 +58,7 @@ const HeroSection = ({ sectionRef, onImageClick }) => {
     <section
       id="home"
       ref={sectionRef}
-      className="min-h-screen flex items-center justify-center pt-24"
+      className="min-h-screen flex items-center justify-center pt-24 md:min-h-[calc(100svh-4rem)]"
       aria-label="Introduction"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
