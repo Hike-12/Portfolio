@@ -1,7 +1,4 @@
-import { selectedProjects } from './selected';
-
 export const projects = [
-  ...selectedProjects,
   {
     title: 'LocalDiff',
     description: 'Compare API responses, Python dictionaries, and text without sending data to a server.',
@@ -141,13 +138,6 @@ export const projects = [
     image: '/projects/the-rumbling.webp',
   },
   {
-    title: 'Budgetly Mobile',
-    description: 'Log expenses offline, review UPI payments, and sync transactions when you reconnect.',
-    tech: ['React Native', 'Expo', 'Kotlin'],
-    repo: 'budget-mobile',
-    image: '/projects/budgetly-mobile.webp',
-  },
-  {
     title: 'Chameleon Theme',
     description: 'Preview a website’s colors and adjust its theme in a live playground.',
     tech: ['React', 'TypeScript', 'Browser extension'],
@@ -233,22 +223,6 @@ export const projects = [
     repo: 'Workspaces',
     link: 'https://focalpoint-gamma.vercel.app/',
     image: '/projects/workspaces.webp',
-  },
-  {
-    title: 'Portfolio',
-    description: 'My portfolio with an interactive starfield, hidden secrets, and a searchable project archive.',
-    tech: ['Next.js', 'Three.js', 'Tailwind CSS'],
-    repo: 'Portfolio',
-    link: 'https://aliqyaan-mahimwala.vercel.app/',
-    image: '/projects/portfolio.webp',
-  },
-  {
-    title: 'GitHub Skyline',
-    description: 'Explore my GitHub contributions as a three-dimensional skyline.',
-    tech: ['Python', 'HTML', 'GitHub Pages'],
-    repo: 'Hike-12',
-    link: 'https://hike-12.github.io/Hike-12/',
-    image: '/projects/github-skyline.webp',
   },
   {
     title: 'ResourceBridge',
@@ -365,13 +339,6 @@ export const projects = [
     image: '/projects/print-planet.webp',
   },
   {
-    title: 'PSK Motors',
-    description: 'A staff portal for the operations team at PSK Motors in Mauritius.',
-    tech: ['JavaScript', 'Web app'],
-    link: 'https://psk-motors.vercel.app/',
-    image: '/projects/psk-motors.webp',
-  },
-  {
     title: 'Vessify',
     description: 'Extract transactions from bank statements and review the results in a dashboard.',
     tech: ['TypeScript', 'Data extraction'],
@@ -400,14 +367,6 @@ export const projects = [
     repo: 'learnlynk',
     link: 'https://learnlynk.vercel.app/',
     image: '/projects/learnlynk.webp',
-  },
-  {
-    title: 'Runner Analytics',
-    description: 'Upload running logs as CSV files to compare daily mileage and progress across runners.',
-    tech: ['Next.js', 'Papa Parse', 'TypeScript'],
-    repo: 'dayant',
-    link: 'https://dayant-assignment.vercel.app/',
-    image: '/projects/runner-analytics.webp',
   },
   {
     title: 'CampAIgn',
@@ -477,13 +436,6 @@ export const projects = [
     image: '/projects/cognita.webp',
   },
   {
-    title: 'Realtime AI Session',
-    description: 'A conversational AI backend with a browser client for live chat sessions.',
-    tech: ['Python', 'FastAPI', 'WebSockets'],
-    repo: 'Tecnvirons-Assignment',
-    image: '/projects/realtime-ai.webp',
-  },
-  {
     title: 'Discord Intro Bot',
     description: 'Play a member’s personal entrance music when they join a voice channel.',
     tech: ['Python', 'Discord'],
@@ -540,13 +492,6 @@ export const projects = [
     image: '/projects/rural-aid.webp',
   },
   {
-    title: 'GitHub Streak Stats',
-    description: 'Customize a contribution streak graphic and embed it in a GitHub profile.',
-    tech: ['PHP', 'SVG', 'GitHub'],
-    link: 'https://github-readme-streak-stats-eight-lac.vercel.app/',
-    image: '/projects/streak-stats.webp',
-  },
-  {
     title: 'CSI Typing Challenge',
     description: 'A timed typing competition built for a CSI student event.',
     tech: ['JavaScript', 'Typing test'],
@@ -582,90 +527,5 @@ export const projects = [
     tech: ['JavaScript', 'Public transit', 'Fork'],
     link: 'https://bus-beige.vercel.app/',
     image: '/projects/bus.webp',
-  },
-  {
-    title: 'AirpodsAndro',
-    description: 'Check the charge of each AirPod and the charging case from an Android phone.',
-    tech: ['Flutter', 'Bluetooth', 'Fork', 'Dart', 'Android'],
-    repo: 'AirpodsAndro',
-    image: '/projects/airpods-andro.webp',
-  },
-  {
-    title: 'Contribution Snake',
-    description: 'Turn a contribution graph into an animated snake that eats its way through commits.',
-    tech: ['TypeScript', 'GitHub Actions', 'Fork'],
-    repo: 'snk',
-    image: '/projects/contribution-snake.webp',
-  },
-  {
-    title: 'Cheating Daddy',
-    description: 'An open-source desktop assistant for live conversations and interviews.',
-    tech: ['Electron', 'Gemini', 'Fork', 'JavaScript'],
-    repo: 'cheating-daddy',
-    link: 'https://cheatingdaddy.com/',
-    image: '/projects/cheating-daddy.webp',
-  },
-  {
-    title: 'Algorithms in C++',
-    description: 'Compare approaches to sorting, searching, and solving array and linked list problems.',
-    tech: ['C++', 'Data structures', 'Algorithms'],
-    repo: 'CCP',
-    image: '/projects/algorithms.webp',
-  },
-  {
-    title: 'Cloud Computing Lab',
-    description: 'Deployment notes for running Gitea on Amazon RDS and connecting Python to DynamoDB.',
-    tech: ['AWS', 'MySQL', 'DynamoDB'],
-    repo: 'CC-Lab-5-Assignment',
-    image: '/projects/cloud-computing.webp',
-  },
-  {
-    title: 'Python Cryptography',
-    description: 'A collection of Python exercises from my cryptography coursework.',
-    tech: ['Python', 'Coursework'],
-    repo: 'crypto_12',
-    image: '/projects/python-cryptography.webp',
-  },
-  {
-    title: 'CSI Git Workshop',
-    description: 'A short branching and merging exercise from a CSI event.',
-    tech: ['Git', 'GitHub'],
-    repo: 'CSIEVENT101',
-    image: '/projects/csi-git.webp',
-  },
-  {
-    title: 'Hello World',
-    description: 'A single HTML page for a first GitHub exercise.',
-    tech: ['HTML', 'GitHub'],
-    repo: 'Github',
-    image: '/projects/hello-world.webp',
-  },
-  {
-    title: 'Romeiro Fernandes Profile',
-    description: 'A fork of Romeiro Fernandes’s profile README with a contribution graph and skill badges.',
-    tech: ['Markdown', 'GitHub', 'Fork'],
-    repo: 'romeirofernandes',
-    image: '/projects/romeiro-profile.webp',
-  },
-  {
-    title: 'Adityadab10 Profile',
-    description: 'A fork of Adityadab10’s GitHub profile README.',
-    tech: ['Markdown', 'GitHub', 'Fork'],
-    repo: 'Adityadab10',
-    image: '/projects/aditya-profile.webp',
-  },
-  {
-    title: 'Repo 2',
-    description: 'A starter repository with a single README.',
-    tech: ['Git', 'Markdown'],
-    repo: 'repo2',
-    image: '/projects/repo-2.webp',
-  },
-  {
-    title: 'Repo 3',
-    description: 'A small README repository with two Git branches.',
-    tech: ['Git', 'Markdown'],
-    repo: 'repo3',
-    image: '/projects/repo-3.webp',
   },
 ];

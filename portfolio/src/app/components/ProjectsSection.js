@@ -35,8 +35,8 @@ const ProjectCard = React.memo(function ProjectCard({ project, darkMode, feature
           <button
             type="button"
             className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4"
-            onClick={() => onImageClick(project.image)}
-            aria-label={`View ${project.title} screenshot`}
+            onClick={() => onImageClick(project.image, project.video)}
+            aria-label={project.video ? `Play ${project.title} demo` : `View ${project.title} screenshot`}
           >
             <span className="absolute inset-0 origin-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]">
               <Image

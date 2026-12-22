@@ -29,6 +29,7 @@ const PortfolioContent = () => {
   const { unlockEgg } = useEasterEggs();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalImage, setModalImage] = useState(null);
+  const [modalVideo, setModalVideo] = useState(null);
   const [showPdfModal, setShowPdfModal] = useState(false);
 
   // Section refs for scroll tracking
@@ -39,8 +40,9 @@ const PortfolioContent = () => {
   const experienceRef = useRef(null);
   const contactRef = useRef(null);
 
-  const handleImageClick = (imageSrc) => {
+  const handleImageClick = (imageSrc, videoSrc = null) => {
     setModalImage(imageSrc);
+    setModalVideo(videoSrc);
     setModalOpen(true);
   };
 
@@ -138,6 +140,7 @@ const PortfolioContent = () => {
       <ImageModal
         isOpen={modalOpen}
         imageSrc={modalImage}
+        videoSrc={modalVideo}
         onClose={() => setModalOpen(false)}
       />
 

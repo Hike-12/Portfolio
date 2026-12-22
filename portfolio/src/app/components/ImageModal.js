@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
-const ImageModal = ({ isOpen, imageSrc, onClose }) => {
+const ImageModal = ({ isOpen, imageSrc, videoSrc, onClose }) => {
   const overlayRef = useRef(null);
   const closeButtonRef = useRef(null);
 
@@ -39,7 +39,7 @@ const ImageModal = ({ isOpen, imageSrc, onClose }) => {
 
   return (
     <AnimatePresence>
-      {isOpen && imageSrc && (
+      {isOpen && (imageSrc || videoSrc) && (
         <motion.div
           ref={overlayRef}
           initial={{ opacity: 0 }}
@@ -61,15 +61,19 @@ const ImageModal = ({ isOpen, imageSrc, onClose }) => {
             className="relative max-w-4xl w-full mx-4 flex items-center justify-center"
           >
             <div className="w-full flex items-center justify-center">
-              <Image
-                src={imageSrc}
-                alt="Expanded view"
-                width={1200}
-                height={800}
-                className="rounded-2xl shadow-2xl max-h-[85vh] max-w-full object-contain"
-                onClick={e => e.stopPropagation()}
-                sizes="(max-width: 768px) 95vw, (max-width: 1200px) 80vw, 1200px"
-              />
+              {videoSrc ? (
+                <video src={videoSrc} autoPlay controls playsInline className="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" onClick={e => e.stopPropagation()} />
+              ) : (
+                <Image
+                  src={imageSrc}
+                  alt="Expanded view"
+                  width={1200}
+                  height={800}
+                  className="rounded-2xl shadow-2xl max-h-[85vh] max-w-full object-contain"
+                  onClick={e => e.stopPropagation()}
+                  sizes="(max-width: 768px) 95vw, (max-width: 1200px) 80vw, 1200px"
+                />
+              )}
             </div>
             <motion.button
               ref={closeButtonRef}
