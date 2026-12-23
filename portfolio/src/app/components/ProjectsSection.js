@@ -19,7 +19,9 @@ export function requestSelectedWorksScroll() {
 
 const ProjectCard = React.memo(function ProjectCard({ project, darkMode, featured = false, showDemo, onImageClick }) {
   const [imgError, setImgError] = useState(false);
+  const [previewActive, setPreviewActive] = useState(false);
   const hairline = darkMode === undefined ? 'border-current/10' : darkMode ? 'border-white/10' : 'border-black/10';
+  const hasDemo = Boolean(showDemo && project.video);
 
   return (
     <article
@@ -36,6 +38,10 @@ const ProjectCard = React.memo(function ProjectCard({ project, darkMode, feature
             type="button"
             className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4"
             onClick={() => onImageClick(project.image, project.video)}
+            onMouseEnter={hasDemo ? () => setPreviewActive(true) : undefined}
+            onMouseLeave={hasDemo ? () => setPreviewActive(false) : undefined}
+            onFocus={hasDemo ? () => setPreviewActive(true) : undefined}
+            onBlur={hasDemo ? () => setPreviewActive(false) : undefined}
             aria-label={project.video ? `Play ${project.title} demo` : `View ${project.title} screenshot`}
           >
             <span className="absolute inset-0 origin-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]">
@@ -47,7 +53,7 @@ const ProjectCard = React.memo(function ProjectCard({ project, darkMode, feature
                 onError={() => setImgError(true)}
                 sizes={featured ? '(min-width: 1024px) 600px, 100vw' : '(min-width: 1280px) 384px, (min-width: 768px) 33vw, 100vw'}
               />
-              {showDemo && project.video && <ProjectVideo src={project.video} />}
+              {hasDemo && <ProjectVideo src={project.video} active={previewActive} />}
             </span>
           </button>
         )}

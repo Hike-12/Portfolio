@@ -5,7 +5,7 @@ export const selectedProjects = [
     tech: ['Next.js', 'React Native', 'MongoDB', 'Node.js'],
     repo: 'budget',
     link: 'https://budget-tracker-hike.vercel.app/',
-    image: '/projects/budgetly-poster.webp',
+    image: '/projects/budgetly-landing-poster.webp',
     video: '/projects/budgetly.mp4',
   },
   {
