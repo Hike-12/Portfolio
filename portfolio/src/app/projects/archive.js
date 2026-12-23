@@ -325,13 +325,6 @@ export const projects = [
     image: '/projects/kingyo-sukui.webp',
   },
   {
-    title: 'BadGud',
-    description: 'An interactive brand site that pairs sound with a cinematic opening sequence.',
-    tech: ['JavaScript', 'Audio', 'Animation'],
-    link: 'https://www.badgud.co/',
-    image: '/projects/badgud.webp',
-  },
-  {
     title: 'Print Planet',
     description: 'Browse custom prints, explore past orders, and request a quote over WhatsApp.',
     tech: ['JavaScript', 'E-commerce'],
@@ -497,14 +490,6 @@ export const projects = [
     tech: ['JavaScript', 'Typing test'],
     link: 'https://typing-csi-crce.vercel.app/',
     image: '/projects/typing-challenge.webp',
-  },
-  {
-    title: 'T3 Code Themes',
-    description: 'Browse and preview animated themes for T3 Code in this community gallery.',
-    tech: ['Next.js', 'JavaScript', 'Fork'],
-    repo: 'T3code-Themes',
-    link: 'https://t3code-themes.vercel.app/',
-    image: '/projects/t3-code-themes.webp',
   },
   {
     title: 'Healix',
