@@ -13,9 +13,9 @@ const experience = [
     date: 'Dec 2025 – May 2026',
     image: '/Learnlynk.png',
     bullets: [
-      'Shipped 10+ production features across admin, lead, and student-facing platforms.',
-      'Improved API and database performance by optimizing queries and refactoring backend code.',
-      'Built multi-tenant workflows with role-based permissions and audit logging.'
+      'Shipped 10+ production features across admin, lead, and student-facing platforms powering live daily workflows.',
+      'Resolved API and database bottlenecks by optimizing slow queries and refactoring backend code.',
+      'Built multi-tenant workflows with role-based permissions and audit logging, keeping access controlled and actions traceable.'
     ]
   },
   {
@@ -24,9 +24,9 @@ const experience = [
     date: 'Aug – Nov 2025',
     image: '/Rayeva.png',
     bullets: [
-      'Shipped catalog, checkout, and onboarding with React, Node.js, and PostgreSQL.',
-      'Developed AI-powered onboarding tools that reduced setup time by about 30%.',
-      'Launched impact reporting for 100+ purchases.'
+      'Built and shipped catalog, checkout, and onboarding flows end to end with React, Node.js, and PostgreSQL.',
+      'Built AI-powered onboarding tools that cut setup time by roughly 30%.',
+      'Launched purchase-level impact reporting, tracking 100+ real orders.'
     ]
   },
   {
@@ -35,9 +35,9 @@ const experience = [
     date: 'Jan – Mar 2025',
     image: '/Trip.jpg',
     bullets: [
-      'Built responsive, interactive frontend features in React.',
-      'Contributed to API integrations and server-side logic with Node.js and Express.',
-      'Debugged, tested, and optimized frontend and backend components with the team.'
+      'Built responsive, interactive React features that held up smoothly across screen sizes.',
+      'Integrated backend APIs and wrote server-side logic with Node.js and Express.',
+      'Tracked down bugs, tested features, and tuned frontend and backend code alongside the team.'
     ]
   }
 ];
@@ -46,19 +46,19 @@ const achievements = [
   {
     title: '1st Runner-Up · Google GenAI Hackathon',
     date: 'Nov 2025',
-    description: 'Developed an AI-powered tool to detect and minimize the spread of misinformation, utilizing Google\'s APIs to analyze content credibility. Our solution was recognized for its innovative approach to combating fake news and promoting accurate information dissemination.',
+    description: 'Built an AI tool powered by Google\'s APIs to score content credibility and help curb the spread of misinformation, placing 1st Runner-Up with a practical, working approach to tackling fake news.',
     image: '/Genai.jpg'
   },
   {
     title: 'Domain Winner · SunHacks',
     date: 'Aug 2025',
-    description: 'Developed a generative AI platform that enables students to create personalized learning plans and study materials. The solution also features an AI-powered viva simulator to help students prepare for oral exams with realistic, adaptive questioning.',
+    description: 'Built a generative AI platform that generates personalized study plans and learning materials for students, paired with an adaptive AI viva simulator for realistic oral exam prep.',
     image: '/Sunhacks.png'
   },
   {
     title: '1st Place · AuraFlix Hackathon',
     date: 'Sep 2024',
-    description: 'Led a team of four developers to create a machine learning-powered video streaming platform that won first place among 30+ competing teams. Our solution featured personalized content recommendations and innovative accessibility features.',
+    description: 'Led a team of four developers to beat 30+ competing teams with an ML-powered video streaming platform featuring personalized recommendations and built-in accessibility features.',
     image: '/Aura.jpg'
   },
 ];
