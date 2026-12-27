@@ -13,9 +13,9 @@ const experience = [
     date: 'Dec 2025 – May 2026',
     image: '/Learnlynk.png',
     bullets: [
-      'Shipped 10+ production features across admin, lead, and student platforms used every day.',
-      'Resolved API and database bottlenecks by optimizing queries and refactoring backend code.',
-      'Built multi-tenant workflows with role-based permissions and traceable audit logging.'
+      'Shipped 10+ production features across admin, lead, and student platforms used in live daily workflows.',
+      'Resolved API and database bottlenecks by optimizing slow queries and refactoring core backend code.',
+      'Built multi-tenant workflows with role-based permissions and audit logging to keep actions traceable.'
     ]
   },
   {
@@ -24,9 +24,9 @@ const experience = [
     date: 'Aug – Nov 2025',
     image: '/Rayeva.png',
     bullets: [
-      'Built and shipped catalog, checkout, and onboarding with React, Node.js, and PostgreSQL.',
-      'Developed AI-powered onboarding tools that reduced overall setup time by about 30%.',
-      'Launched purchase-level impact reporting to track outcomes across 100+ live orders.'
+      'Built and shipped catalog, checkout, and onboarding end to end with React, Node.js, and PostgreSQL.',
+      'Developed AI-powered onboarding tools that reduced overall setup time by roughly 30% for new users.',
+      'Launched purchase-level impact reporting to track clear order outcomes across 100+ live purchases.'
     ]
   },
   {
@@ -35,9 +35,9 @@ const experience = [
     date: 'Jan – Mar 2025',
     image: '/Trip.jpg',
     bullets: [
-      'Built responsive, interactive React interfaces that worked smoothly on every screen.',
-      'Integrated backend APIs and delivered server-side logic using Node.js and Express.',
-      'Debugged issues, tested features, and tuned frontend and backend code with the team.'
+      'Built responsive, interactive React interfaces designed to stay fast and smooth on every screen size.',
+      'Integrated backend APIs and built reliable server-side logic powered directly by Node.js and Express.',
+      'Debugged issues, tested core features, and tuned both frontend and backend code alongside the team.'
     ]
   }
 ];
