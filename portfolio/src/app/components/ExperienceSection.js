@@ -46,19 +46,19 @@ const achievements = [
   {
     title: '1st Runner-Up · Google GenAI Hackathon',
     date: 'Nov 2025',
-    description: 'Built an AI tool using Google\'s APIs to score content credibility and help curb misinformation, placing 1st Runner-Up with a practical approach to tackling fake news.',
+    description: 'Built a credibility checker using Google\'s APIs to score content and curb the spread of misinformation.',
     image: '/Genai.jpg'
   },
   {
     title: 'Domain Winner · SunHacks',
     date: 'Aug 2025',
-    description: 'Built a generative AI platform creating personalized study plans and learning materials, complete with an adaptive AI viva simulator for realistic oral exam prep.',
+    description: 'Created a GenAI study platform with personalized plans, learning guides, and an adaptive viva simulator.',
     image: '/Sunhacks.png'
   },
   {
     title: '1st Place · AuraFlix Hackathon',
     date: 'Sep 2024',
-    description: 'Led a team of four developers past 30+ competing teams with an ML-powered streaming platform featuring personalized recommendations and built-in accessibility tools.',
+    description: 'Led four developers past 30+ teams with an ML streaming app featuring recommendations and accessibility.',
     image: '/Aura.jpg'
   },
 ];
