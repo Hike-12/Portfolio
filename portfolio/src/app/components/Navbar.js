@@ -1,8 +1,9 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Moon, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useTheme } from './ThemeContext';
+import { useSound } from './SoundContext';
 import { useEasterEggs } from './EasterEggContext';
 import { introSignature } from './introSignature';
 
@@ -24,6 +25,7 @@ const navVariants = {
 
 const Navbar = ({ onShowPdfModal }) => {
   const { darkMode, currentTheme, toggleTheme, isMounted } = useTheme();
+  const { soundEnabled, toggleSound, play } = useSound();
   const { unlockEgg } = useEasterEggs();
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,6 +36,7 @@ const Navbar = ({ onShowPdfModal }) => {
   const clickTimerRef = useRef(null);
 
   const handleThemeToggle = (e) => {
+    play(darkMode ? 'toggleUp' : 'toggleDown');
     clickCountRef.current += 1;
     
     if (clickCountRef.current === 2) {
@@ -183,6 +186,7 @@ const Navbar = ({ onShowPdfModal }) => {
             ))}
             <motion.button
               onClick={() => onShowPdfModal(true)}
+              data-sound="open"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -199,10 +203,30 @@ const Navbar = ({ onShowPdfModal }) => {
             </motion.button>
           </nav>
 
-          {/* Mobile Navigation Toggle & Theme Toggle */}
-          <div className="flex items-center space-x-2 sm:space-x-4">
+          {/* Mobile Navigation Toggle, Sound Toggle & Theme Toggle */}
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.button
+              type="button"
+              onClick={toggleSound}
+              data-sound="none"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="relative w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 select-none"
+              style={{ backgroundColor: currentTheme.cardBg, '--tw-ring-color': currentTheme.primary }}
+              aria-label={soundEnabled ? "Mute UI sounds" : "Enable UI sounds"}
+              aria-pressed={soundEnabled}
+            >
+              {soundEnabled ? (
+                <Volume2 size={18} color={currentTheme.primary} className="relative z-10" />
+              ) : (
+                <VolumeX size={18} color={currentTheme.primary} className="relative z-10 opacity-60" />
+              )}
+            </motion.button>
+
             <motion.button
               onClick={handleThemeToggle}
+              data-sound="none"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -219,7 +243,11 @@ const Navbar = ({ onShowPdfModal }) => {
 
             <motion.button
               className="md:hidden w-11 h-11 rounded-full flex flex-col items-center justify-center cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => {
+                play(menuOpen ? 'close' : 'open');
+                setMenuOpen(!menuOpen);
+              }}
+              data-sound="none"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -280,6 +308,7 @@ const Navbar = ({ onShowPdfModal }) => {
               ))}
               <motion.button
                 onClick={() => { onShowPdfModal(true); setMenuOpen(false); }}
+                data-sound="open"
                 whileHover={{ scale: 1.02, x: 4 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useEasterEggs } from './EasterEggContext';
 import { useTheme } from './ThemeContext';
+import { useSound } from './SoundContext';
 
 const copyToastTransition = cssTransition({
   enter: 'email-copy-toast-enter',
@@ -15,6 +16,7 @@ const EmailCopyButton = ({ currentTheme, justify = 'center', className = '', col
   const [particles, setParticles] = useState([]);
   const { unlockEgg } = useEasterEggs();
   const { darkMode } = useTheme();
+  const { play } = useSound();
 
   const textColor = color || currentTheme.primary;
 
@@ -22,6 +24,7 @@ const EmailCopyButton = ({ currentTheme, justify = 'center', className = '', col
     e.preventDefault();
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText('aliqyaan12@gmail.com');
+      play('success');
       const toastForeground = darkMode ? '#030303' : '#D8CFC4';
       toast.success('Email copied to clipboard!', {
         position: 'bottom-center',
@@ -72,6 +75,7 @@ const EmailCopyButton = ({ currentTheme, justify = 'center', className = '', col
     <div className={`relative flex items-center h-8 ${justify === 'center' ? 'justify-center' : 'justify-start'} ${className}`}>
       <motion.button
         onClick={handleCopy}
+        data-sound="none"
         className={`cursor-pointer text-sm transition-colors group relative flex items-center font-medium ${justify === 'center' ? 'justify-center' : 'justify-start'} min-w-[160px]`}
         style={{ color: textColor }}
         whileTap={{ scale: 0.95 }}

@@ -1,4 +1,5 @@
 export { ThemeProvider, useTheme } from './ThemeContext';
+export { SoundProvider, useSound } from './SoundContext';
 export { default as IntroAnimation } from './IntroAnimation';
 export { default as ThreeBackground } from './ThreeBackground';
 export { default as Navbar } from './Navbar';

@@ -1,5 +1,6 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { useSound } from './SoundContext';
 
 const EasterEggContext = createContext();
 
@@ -15,6 +16,7 @@ export const EasterEggProvider = ({ children }) => {
   const [unlockedEggs, setUnlockedEggs] = useState([]);
   const [justUnlocked, setJustUnlocked] = useState(null);
   const [isMounted, setIsMounted] = useState(false);
+  const { play } = useSound();
 
   useEffect(() => {
     setIsMounted(true);
@@ -35,6 +37,7 @@ export const EasterEggProvider = ({ children }) => {
       
       setJustUnlocked(eggId);
       setTimeout(() => setJustUnlocked(null), 3000);
+      play('chime');
       
       // Automatically trigger the finale the moment the 5th egg is unlocked
       if (newEggs.length === 5 && typeof window !== 'undefined' && window.triggerMassiveMeteorShower) {
@@ -43,7 +46,7 @@ export const EasterEggProvider = ({ children }) => {
       
       return newEggs;
     });
-  }, []);
+  }, [play]);
 
   return (
     <EasterEggContext.Provider value={{ unlockedEggs, unlockEgg, justUnlocked, isMounted }}>

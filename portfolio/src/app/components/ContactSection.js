@@ -4,12 +4,14 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useTheme } from './ThemeContext';
+import { useSound } from './SoundContext';
 import EmailCopyButton from './EmailCopyButton';
 
 import { sectionReveal } from './sectionReveal';
 
 const ContactSection = ({ sectionRef }) => {
   const { darkMode, currentTheme } = useTheme();
+  const { play } = useSound();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -53,6 +55,7 @@ const ContactSection = ({ sectionRef }) => {
       });
 
       if (response.ok) {
+        play('success');
         toast.success("Message sent successfully! I'll get back to you soon.");
         setFormData({
           name: '',

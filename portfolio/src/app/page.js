@@ -18,7 +18,8 @@ import {
   Footer,
   EasterEggProvider,
   EasterEggWidget,
-  useEasterEggs
+  useEasterEggs,
+  useSound
 } from './components';
 
 const ImageModal = dynamic(() => import('./components/ImageModal'));
@@ -27,6 +28,7 @@ const PdfModal = dynamic(() => import('./components/PdfModal'));
 const PortfolioContent = () => {
   const { darkMode, currentTheme, isMounted } = useTheme();
   const { unlockEgg } = useEasterEggs();
+  const { play } = useSound();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalImage, setModalImage] = useState(null);
   const [modalVideo, setModalVideo] = useState(null);
@@ -141,12 +143,18 @@ const PortfolioContent = () => {
         isOpen={modalOpen}
         imageSrc={modalImage}
         videoSrc={modalVideo}
-        onClose={() => setModalOpen(false)}
+        onClose={() => {
+          play('close');
+          setModalOpen(false);
+        }}
       />
 
       <PdfModal
         isOpen={showPdfModal}
-        onClose={() => setShowPdfModal(false)}
+        onClose={() => {
+          play('close');
+          setShowPdfModal(false);
+        }}
       />
 
       <EasterEggWidget />

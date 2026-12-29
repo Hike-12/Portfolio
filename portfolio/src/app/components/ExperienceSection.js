@@ -67,6 +67,7 @@ const EvidenceButton = ({ label, title, onClick }) => (
   <button
     type="button"
     onClick={onClick}
+    data-sound="open"
     aria-label={`${label} for ${title}`}
     aria-haspopup="dialog"
     className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-1 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 focus-visible:opacity-100"

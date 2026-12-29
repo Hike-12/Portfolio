@@ -65,6 +65,7 @@ const PdfModal = ({ isOpen, onClose }) => {
             <motion.button
               ref={closeButtonRef}
               onClick={onClose}
+              data-sound="none"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 backdrop-blur-sm text-white hover:bg-black/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"

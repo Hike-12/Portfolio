@@ -78,6 +78,7 @@ const ImageModal = ({ isOpen, imageSrc, videoSrc, onClose }) => {
             <motion.button
               ref={closeButtonRef}
               onClick={onClose}
+              data-sound="none"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               className="absolute -top-3 -right-3 sm:top-3 sm:right-3 w-10 h-10 flex items-center justify-center text-white bg-black/60 backdrop-blur-sm rounded-full hover:bg-black/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
